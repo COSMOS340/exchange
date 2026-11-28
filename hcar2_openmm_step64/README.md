@@ -7,15 +7,16 @@ This folder contains the step 63 HCAR2 receptor and the **first** docked pose of
 Use a Windows Conda Prompt on the PC. Install a current NVIDIA driver first and verify `nvidia-smi`. The exact CUDA platform availability must be checked on that machine.
 
 ```bat
+git clone https://github.com/COSMOS340/exchange.git
 conda create -y -n hcar2-md -c conda-forge python=3.12 openmm openmmforcefields pdbfixer mdanalysis rdkit openff-toolkit ambertools matplotlib numpy
 conda activate hcar2-md
 python -c "import openmm as mm; print([(mm.Platform.getPlatform(i).getName()) for i in range(mm.Platform.getNumPlatforms())])"
-cd /d I:\exchange\hcar2_openmm_step64
+cd /d PATH_TO_CLONED_REPO\hcar2_openmm_step64
 python run_md.py --system apo --ns 0.02 --platform CUDA
 python run_md.py --system all --ns 5 --platform CUDA
 ```
 
-If the repository is cloned elsewhere, change the `cd` path to the actual clone path. `--system all` runs apo, niacin, DMF, MMF in that order; the 0.02 ns apo run is a software and CUDA smoke check. Run the production command only after checking its PDB, log, and trajectory. `--ns 5` means 5 ns **per system**. Run `python run_md.py --help` for options.
+Replace `PATH_TO_CLONED_REPO` with the actual directory where your brother clones `COSMOS340/exchange`. `--system all` runs apo, niacin, DMF, MMF in that order; the 0.02 ns apo run is a software and CUDA smoke check. Run the production command only after checking its PDB, log, and trajectory. `--ns 5` means 5 ns **per system**. Run `python run_md.py --help` for options.
 
 ## Outputs and interpretation
 
