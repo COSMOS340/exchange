@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Step 64: HCAR2 OpenMM 分子动力学（隐式溶剂 GBn2）。
-系统：apo / niacin / DMF / MMF（配体取自步63 对接构象，gaff-2.11 参数化）。
+系统：apo / niacin / DMF / MMF（配体取自步63 对接构象，OpenFF Sage 2.3.0 参数化）。
 分析：MDAnalysis 正确对齐后的 Cα RMSD、残基 RMSF、回旋半径 Rg；配体结合残基接触占有率。
 说明：隐式溶剂、无膜、无 Gi；此模拟仅用于方法和短程稳定性探索。
 """
@@ -49,13 +49,14 @@ def build(system, platform_name):
         rdmol=Chem.SDMolSupplier(str(POSE[system]),removeHs=False)[0]
         if rdmol is None: raise ValueError(f"无法读取 {POSE[system]}")
         mol=Molecule.from_rdkit(rdmol,allow_undefined_stereo=True)
+        mol.assign_partial_charges(partial_charge_method="mmff94")
         ligand_top=mol.to_topology().to_openmm()
         conf=rdmol.GetConformer()
         ligand_pos=np.array(conf.GetPositions())*u.angstrom
         mod.add(ligand_top,ligand_pos)
         gen=SystemGenerator(forcefields=["amber14-all.xml","implicit/gbn2.xml"],
                             forcefield_kwargs=kwargs,
-                            small_molecule_forcefield="gaff-2.11",molecules=[mol])
+                            small_molecule_forcefield="openff-2.3.0",molecules=[mol])
         system_omm=gen.create_system(mod.topology)
         has_lig=True
     log(f"[{system}] 原子数={mod.topology.getNumAtoms()} 配体={has_lig} 平台={platform_name}")
