@@ -1,5 +1,7 @@
 # HCAR2 OpenMM GPU handoff (step 64)
 
+**Residue-numbering fix (2026-11-29):** OpenMM writes the receptor residues as 1–297, while the source PDB uses 8–304. Earlier contact occupancy selected wrong residues, and RMSF was plotted against the renumbered axis. Update the script before starting production. If a run has already started or finished, preserve its entire `output/` directory. Do not overwrite a DCD to fix this analysis issue.
+
 This folder contains the step 63 HCAR2 receptor and the **first** docked pose of niacin, DMF, and MMF, converted from Vina PDBQT to bond-aware SDF with Meeko. `run_md.py` uses relative paths, so keep `input/` beside the script. Do not commit `output/` trajectories back to GitHub.
 
 ## PC setup
@@ -32,3 +34,14 @@ This is GBn2 implicit solvent with NoCutoff, no membrane and no Gi. HCAR2 is a m
 ## Verification status
 
 Local macOS OpenMM 8.5.1, openmmforcefields 0.16.0, OpenFF Toolkit 0.18.0: all four protein/ligand systems constructed on CPU. A two-step integration and trajectory/analysis smoke test completed for apo and niacin with minimization intentionally bypassed; its coordinates and figures are **not scientific results**. Full energy minimization, 5 ns production, and Windows CUDA execution have not yet been verified.
+
+## Reanalyze an existing trajectory without rerunning MD
+
+Keep the entire existing `output/` directory in place and replace only `run_md.py` with this version. After verifying that each system has its matching `*_minimized.pdb`, `*_final.pdb`, and complete `*_md.dcd` from the **same run**, use:
+
+```bat
+python run_md.py --system niacin --reanalyze
+python run_md.py --system all --reanalyze
+```
+
+The first command handles one ligand; the second handles all four if all four trajectories are complete. Reanalysis writes corrected tables, figures, and NPZ to `output/05_残基编号修正/` and leaves the earlier `output/` products untouched. The script checks the minimized/final PDB atom identities and order, DCD atom count, and readability of the last frame. Because DCD itself does not store atom names, confirm from the run record that its PDB and DCD were produced together. It maps source residue IDs to exported topology by sequence position **and verifies every residue name**, then uses the source IDs for contacts and RMSF. The residue numbering issue does not change whole-protein Cα RMSD or Rg. Do not interpret the old contact occupancy table as the stated residue contacts.
