@@ -1,0 +1,81 @@
+[niacin] 原子数=4949 配体=True 平台=CUDA
+[niacin] OpenFF Sage 2.3.0 / MMFF94, 14 ligand atoms, total 0 e
+[niacin] CUDA / GBn2 / NoCutoff / constraints=2501
+[niacin] 平衡 20 ps 完成 11s
+[niacin] 生产 5.0 ns = 2500000 步
+  niacin: 0.25 ns (69s)
+  niacin: 0.50 ns (128s)
+  niacin: 0.75 ns (186s)
+  niacin: 1.00 ns (244s)
+  niacin: 1.25 ns (303s)
+  niacin: 1.50 ns (362s)
+  niacin: 1.75 ns (421s)
+  niacin: 2.00 ns (479s)
+  niacin: 2.25 ns (538s)
+  niacin: 2.50 ns (597s)
+  niacin: 2.75 ns (656s)
+  niacin: 3.00 ns (715s)
+  niacin: 3.25 ns (774s)
+  niacin: 3.50 ns (832s)
+  niacin: 3.75 ns (891s)
+  niacin: 4.00 ns (950s)
+  niacin: 4.25 ns (1009s)
+  niacin: 4.50 ns (1068s)
+  niacin: 4.75 ns (1127s)
+  niacin: 5.00 ns (1187s)
+[分析] niacin: 平均CA-RMSD=2.90Å 末帧=3.17Å 平均Rg=21.66Å
+[完成] niacin 5.0 ns 用时 1188s
+[DMF] 原子数=4953 配体=True 平台=CUDA
+[DMF] OpenFF Sage 2.3.0 / MMFF94, 18 ligand atoms, total 0 e
+[DMF] CUDA / GBn2 / NoCutoff / constraints=2504
+[DMF] 平衡 20 ps 完成 11s
+[DMF] 生产 5.0 ns = 2500000 步
+  DMF: 0.25 ns (70s)
+  DMF: 0.50 ns (128s)
+  DMF: 0.75 ns (187s)
+  DMF: 1.00 ns (250s)
+  DMF: 1.25 ns (312s)
+  DMF: 1.50 ns (374s)
+  DMF: 1.75 ns (437s)
+  DMF: 2.00 ns (496s)
+  DMF: 2.25 ns (559s)
+  DMF: 2.50 ns (621s)
+  DMF: 2.75 ns (685s)
+  DMF: 3.00 ns (749s)
+  DMF: 3.25 ns (812s)
+  DMF: 3.50 ns (876s)
+  DMF: 3.75 ns (939s)
+  DMF: 4.00 ns (1003s)
+  DMF: 4.25 ns (1067s)
+  DMF: 4.50 ns (1130s)
+  DMF: 4.75 ns (1192s)
+  DMF: 5.00 ns (1252s)
+[分析] DMF: 平均CA-RMSD=2.84Å 末帧=2.70Å 平均Rg=21.49Å
+[完成] DMF 5.0 ns 用时 1253s
+[MMF] 原子数=4950 配体=True 平台=CUDA
+[MMF] OpenFF Sage 2.3.0 / MMFF94, 15 ligand atoms, total 0 e
+[MMF] CUDA / GBn2 / NoCutoff / constraints=2502
+[MMF] 平衡 20 ps 完成 12s
+[MMF] 生产 5.0 ns = 2500000 步
+  MMF: 0.25 ns (71s)
+  MMF: 0.50 ns (129s)
+  MMF: 0.75 ns (187s)
+  MMF: 1.00 ns (244s)
+  MMF: 1.25 ns (302s)
+  MMF: 1.50 ns (359s)
+  MMF: 1.75 ns (417s)
+  MMF: 2.00 ns (474s)
+  MMF: 2.25 ns (532s)
+  MMF: 2.50 ns (589s)
+  MMF: 2.75 ns (647s)
+  MMF: 3.00 ns (704s)
+  MMF: 3.25 ns (765s)
+  MMF: 3.50 ns (822s)
+  MMF: 3.75 ns (880s)
+  MMF: 4.00 ns (937s)
+  MMF: 4.25 ns (995s)
+  MMF: 4.50 ns (1052s)
+  MMF: 4.75 ns (1110s)
+  MMF: 5.00 ns (1168s)
+[分析] MMF: 平均CA-RMSD=2.74Å 末帧=2.85Å 平均Rg=21.57Å
+[完成] MMF 5.0 ns 用时 1169s
