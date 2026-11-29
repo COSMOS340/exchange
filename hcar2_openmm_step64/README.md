@@ -4,21 +4,15 @@
 
 This folder contains the step 63 HCAR2 receptor and the **first** docked pose of niacin, DMF, and MMF, converted from Vina PDBQT to bond-aware SDF with Meeko. `run_md.py` uses relative paths, so keep `input/` beside the script. Do not commit `output/` trajectories back to GitHub.
 
-## PC setup
+## One-file Windows launch
 
-Use a Windows Conda Prompt on the PC. Install a current NVIDIA driver first and verify `nvidia-smi`. The exact CUDA platform availability must be checked on that machine.
+Download the ZIP linked from the exchange repository, extract it, and open Anaconda Prompt. Go to the extracted `hcar2_openmm_step64` folder, then run:
 
 ```bat
-git clone https://github.com/COSMOS340/exchange.git
-conda create -y -n hcar2-md -c conda-forge python=3.11 openmm openmmforcefields pdbfixer mdanalysis rdkit openff-toolkit matplotlib numpy
-conda activate hcar2-md
-python -c "import openmm as mm; print([(mm.Platform.getPlatform(i).getName()) for i in range(mm.Platform.getNumPlatforms())])"
-cd exchange\hcar2_openmm_step64
-python run_md.py --system apo --ns 0.02 --platform CUDA
-python run_md.py --system all --ns 5 --platform CUDA
+run_all_windows.bat
 ```
 
-Run these commands from the same directory so `cd exchange\hcar2_openmm_step64` points to the clone. `--system all` runs apo, niacin, DMF, MMF in that order; the 0.02 ns apo run is a software and CUDA smoke check. Also run a ligand smoke check before production: `python run_md.py --system niacin --ns 0.02 --platform CUDA`. Run the production command only after checking its PDB, log, and trajectory. `--ns 5` means 5 ns **per system**. Run `python run_md.py --help` for options.
+The batch file creates or updates the `hcar2-md` conda environment, checks that OpenMM exposes `CUDA`, and runs apo, niacin, DMF, and MMF for 5 ns each. It stops before running if previous MD output exists, so it cannot silently overwrite existing trajectories. Keep the window open to see errors. The NVIDIA driver and Conda must already be installed; no script can supply those hardware requirements. CUDA and full production have not been verified on your brother's PC.
 
 ## Outputs and interpretation
 
