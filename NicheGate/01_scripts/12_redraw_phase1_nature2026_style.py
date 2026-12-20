@@ -13,19 +13,27 @@ Design principles:
 from __future__ import annotations
 
 from pathlib import Path
+import gzip
+import io
+import json
 
 import matplotlib as mpl
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import ConnectionPatch, Patch, Rectangle
+from matplotlib.patches import Circle, ConnectionPatch, Patch, Rectangle
 import numpy as np
 import pandas as pd
+from PIL import Image
 from scipy import stats
+from skimage.color import lab2rgb, rgb2lab
+
+Image.MAX_IMAGE_PIXELS = None
 
 ROOT = Path("/Volumes/dataset/NicheGate")
 RES = ROOT / "03_results"
 OUT = ROOT / "04_figures" / "Phase1"
+HD_RAW = Path("/Volumes/dataset/00_Raw_Data_Lake/CRC/Spatial_VisiumHD/GSE280318_VisiumHD")
 
 # Modern 2025-2026 Nature Portfolio desaturated palette (from scMagnify NatComm 2026 & Visium HD NatGenet 2025)
 N_TERRA = "#C85A3A"      # Primary focal terracotta / burnt sienna
@@ -382,20 +390,149 @@ def build_fig1():
 
 
 # =============================================================================
-# FIGURE 2 — Single-Cell Markers, Visium HD 8 um Hero Spatial Maps w/ Zoom ROI
-#            (Oliveira et al. NatGenet 2025 Fig. 4c + scMagnify NatComm 2026 Fig. 3)
+# FIGURE 2 — Single-Cell Markers, L-R Replication & Real H&E-Backed Visium HD
+#            Whole-Tissue + Magnified Micro-Spot Callout Insets
 # =============================================================================
+def _load_lab_matched_he(sid: str):
+    """Load full-res 3200x3000 CytAssist TIFF and color-match tissue pixels in CIE-Lab
+    space to the specimen's own true brightfield H&E (tissue_lowres_image.png), while
+    softening the outer fiducial frame into pale microscopy gray."""
+    sdir = HD_RAW / sid
+    with gzip.open(sdir / f"{sid}_alignment_file.json.gz", "rt") as f:
+        T = np.array(json.load(f)["transform"], dtype=float)
+    with gzip.open(sdir / f"{sid}_image.tif.gz", "rb") as f:
+        tif_rgb = np.array(Image.open(io.BytesIO(f.read())).convert("RGB"), dtype=np.float32) / 255.0
+    with gzip.open(sdir / f"{sid}_tissue_lowres_image.png.gz", "rb") as f:
+        lo_rgb = np.array(Image.open(f).convert("RGB"), dtype=np.float32) / 255.0
+
+    # 1. White-balance glass background on CytAssist TIFF
+    bg = np.percentile(tif_rgb.reshape(-1, 3), 96, axis=0)
+    bg = np.clip(bg, 0.72, 1.0)
+    tif_wb = np.clip(tif_rgb / bg[None, None, :] * 0.985, 0.0, 1.0)
+
+    # 2. Match tissue pixels' CIE-Lab chromaticity & luminance to true brightfield H&E
+    tif_lab = rgb2lab(tif_wb)
+    lo_lab = rgb2lab(lo_rgb)
+
+    # Tissue masks: exclude white glass background (L > 92) and very dark black fiducials (L < 38)
+    m_tif = (tif_lab[..., 0] < 91.5) & (tif_lab[..., 0] > 38.0) & (
+        (np.abs(tif_lab[..., 1]) + np.abs(tif_lab[..., 2])) > 5.0
+    )
+    m_lo = (lo_lab[..., 0] < 91.0) & (
+        (np.abs(lo_lab[..., 1]) + np.abs(lo_lab[..., 2])) > 6.0
+    )
+
+    out_lab = tif_lab.copy()
+    if m_tif.sum() > 1000 and m_lo.sum() > 500:
+        for ch in range(3):
+            src = tif_lab[..., ch][m_tif]
+            ref = lo_lab[..., ch][m_lo]
+            s_mu, s_sd = float(src.mean()), float(src.std()) + 1e-5
+            r_mu, r_sd = float(ref.mean()), float(ref.std()) + 1e-5
+            # Smoothly blend Lab statistics, then gently mute excess CytAssist magenta
+            # toward classic brightfield hematoxylin (violet-blue) + pale-rose eosin
+            scale = r_sd / s_sd
+            if ch == 0:
+                scale = np.clip(scale, 0.78, 1.15)
+                transferred = (tif_lab[..., ch] - s_mu) * scale + r_mu
+            elif ch == 1:
+                # Dampen harsh CytAssist magenta (positive a*) so terracotta dots pop cleanly
+                scale = np.clip(scale, 0.55, 0.90)
+                transferred = ((tif_lab[..., ch] - s_mu) * scale + r_mu) * 0.52
+            else:
+                # Cool tissue slightly toward classic hematoxylin violet-indigo (negative b*)
+                scale = np.clip(scale, 0.65, 1.05)
+                transferred = (tif_lab[..., ch] - s_mu) * scale + r_mu - 6.5
+            # Weight mask smoothly by distance from white glass so edges have zero hard halo
+            w = np.clip((94.0 - tif_lab[..., 0]) / 12.0, 0.0, 1.0)
+            # Exclude neutral-gray/black fiducial markers from H&E tinting
+            chroma = np.sqrt(tif_lab[..., 1] ** 2 + tif_lab[..., 2] ** 2)
+            w *= np.clip((chroma - 3.5) / 6.0, 0.0, 1.0)
+            out_lab[..., ch] = tif_lab[..., ch] * (1.0 - w) + transferred * w
+
+    he_rgb = np.clip(lab2rgb(out_lab), 0.0, 1.0)
+    # Subtle micro-contrast enhancement so histological glands & nuclei read crisply under spots
+    he_rgb = np.clip((he_rgb - 0.56) * 1.09 + 0.56, 0.0, 1.0)
+
+    # 3. Lighten the neutral-gray/black fiducial border into delicate light-gray microscopy dots
+    #    so it frames the capture area cleanly without overpowering the tissue histology.
+    chroma_all = np.sqrt(tif_lab[..., 1] ** 2 + tif_lab[..., 2] ** 2)
+    is_fid = (tif_lab[..., 0] < 65.0) & (chroma_all < 10.0)
+    # Softly lift dark fiducial ink toward pale slate-gray (#C8CCD4)
+    if is_fid.any():
+        he_rgb[is_fid] = he_rgb[is_fid] * 0.28 + 0.72 * np.array([0.84, 0.85, 0.87], dtype=np.float32)
+
+    return he_rgb, T
+
+
+def _map_um_to_tif(xy_um: np.ndarray, T: np.ndarray) -> np.ndarray:
+    pts = np.column_stack([xy_um[:, 0], xy_um[:, 1], np.ones(len(xy_um))])
+    p = (T @ pts.T).T
+    return p[:, :2] / p[:, 2:3]
+
+
+def _select_triad_roi(xy: np.ndarray, signed: np.ndarray, co: np.ndarray, cd8: np.ndarray,
+                      roi_w: float = 640.0, roi_h: float = 416.0):
+    """Select an informative tumor-stroma interface ROI exhibiting all 3 features:
+    epithelial tumor margin, dense MST (CAF+TAM) barrier, and outer CD8A+ T cells."""
+    sub = slice(None, None, 4)
+    xy_s, sig_s, co_s, cd8_s = xy[sub], signed[sub], co[sub], cd8[sub]
+    xs_grid = np.linspace(xy[:, 0].min() + roi_w * 0.55, xy[:, 0].max() - roi_w * 0.55, 28)
+    ys_grid = np.linspace(xy[:, 1].min() + roi_h * 0.55, xy[:, 1].max() - roi_h * 0.55, 28)
+    best_score, best_box = -1e9, None
+    for cx in xs_grid:
+        mx = (xy_s[:, 0] >= cx - roi_w / 2) & (xy_s[:, 0] <= cx + roi_w / 2)
+        if mx.sum() < 120:
+            continue
+        for cy in ys_grid:
+            m = mx & (xy_s[:, 1] >= cy - roi_h / 2) & (xy_s[:, 1] <= cy + roi_h / 2)
+            if m.sum() < 200:
+                continue
+            epi_f = float((sig_s[m] < 0).mean())
+            if not (0.26 <= epi_f <= 0.62):
+                continue
+            hi_co = float(((co_s[m] >= 0.36) & (sig_s[m] >= -16)).mean())
+            n_cd8_out = int((cd8_s[m] & (sig_s[m] > 0)).sum())
+            n_cd8_in = int((cd8_s[m] & (sig_s[m] < 0)).sum())
+            if n_cd8_out < 4:
+                continue
+            # Strongly reward presence of ALL THREE: outer CD8 + dense barrier + clean margin
+            score = (
+                min(hi_co, 0.35) * 14.0
+                + min(n_cd8_out, 28) * 0.45
+                - n_cd8_in * 0.25
+                - abs(epi_f - 0.44) * 3.0
+            )
+            if score > best_score:
+                best_score = score
+                best_box = (cx - roi_w / 2, cx + roi_w / 2, cy - roi_h / 2, cy + roi_h / 2)
+    if best_box is None:
+        mx_c, my_c = float(np.median(xy[:, 0])), float(np.median(xy[:, 1]))
+        best_box = (mx_c - roi_w / 2, mx_c + roi_w / 2, my_c - roi_h / 2, my_c + roi_h / 2)
+    return best_box
+
+
 def build_fig2():
     sub_med = pd.read_csv(RES / "02_scrna/subtype_patient_medians.tsv", sep="\t")
     grad = pd.read_csv(RES / "03_visium/gradient.tsv", sep="\t")
     rep_df = pd.read_csv(RES / "02_scrna/GSE132465_replication.tsv", sep="\t")
     lr_pri = pd.read_csv(RES / "02_scrna/lr_priority.tsv", sep="\t")
 
-    fig = plt.figure(figsize=(13.0, 9.2))
-    gs = gridspec.GridSpec(2, 12, hspace=0.46, wspace=0.65, height_ratios=[1.12, 1.0])
+    fig = plt.figure(figsize=(14.4, 11.7), facecolor="white")
+    outer = gridspec.GridSpec(
+        2, 1, height_ratios=[0.80, 1.62], hspace=0.36,
+        left=0.075, right=0.98, top=0.958, bottom=0.052
+    )
+
+    # -------------------------------------------------------------------------
+    # TOP ROW: 3 crisp quantitative Nature panels (a: scRNA, b: L-R, c: resolution)
+    # -------------------------------------------------------------------------
+    top_gs = gridspec.GridSpecFromSubplotSpec(
+        1, 3, subplot_spec=outer[0], width_ratios=[1.18, 1.0, 1.02], wspace=0.36
+    )
 
     # a: Ultra-clean open-spine Nature dot plot
-    axA = fig.add_subplot(gs[0, :5])
+    axA = fig.add_subplot(top_gs[0, 0])
     open_axes(axA, grid_axis="both")
     df_a = sub_med[(sub_med["cohort"] == "GSE178341") & (sub_med["tissue"] == "T")].copy()
     markers = ["FAP", "POSTN", "ACTA2", "COL1A1", "SPP1", "C1QC", "DAB2", "CD163"]
@@ -411,121 +548,74 @@ def build_fig2():
     df_a = df_a.sort_values("ord")
     pct = df_a[markers].values.astype(float) * 100.0
     zmat = (pct - pct.mean(axis=0, keepdims=True)) / (pct.std(axis=0, keepdims=True) + 1e-6)
-    cmap_soft = mpl.colors.LinearSegmentedColormap.from_list("nat_rdbu", ["#3A6692", "#A9C4D9", "#F7F6F4", "#E29578", "#A63429"])
+    cmap_soft = mpl.colors.LinearSegmentedColormap.from_list(
+        "nat_rdbu", ["#3A6692", "#A9C4D9", "#F7F6F4", "#E29578", "#A63429"]
+    )
     for r_i in range(pct.shape[0]):
         for c_i in range(pct.shape[1]):
-            sz = max(14.0, (pct[r_i, c_i] / 100.0) * 235.0)
-            sc = axA.scatter(c_i, r_i, s=sz, c=[zmat[r_i, c_i]], cmap=cmap_soft, vmin=-1.7, vmax=1.7,
-                             edgecolors="#444850", linewidths=0.45, zorder=3)
+            sz = max(14.0, (pct[r_i, c_i] / 100.0) * 185.0)
+            sc = axA.scatter(
+                c_i, r_i, s=sz, c=[zmat[r_i, c_i]], cmap=cmap_soft, vmin=-1.7, vmax=1.7,
+                edgecolors="#444850", linewidths=0.42, zorder=3
+            )
     axA.axvline(3.5, ls=":", lw=0.8, color="#B0B6BE", zorder=1)
     axA.set_xticks(range(len(markers)))
-    axA.set_xticklabels(markers, rotation=38, ha="right", fontsize=7.5)
+    axA.set_xticklabels(markers, rotation=38, ha="right", fontsize=7.3)
     axA.set_yticks(range(len(df_a)))
-    axA.set_yticklabels([f"{s.split(' (')[1].rstrip(')')} (n={int(p)})" for s, p in zip(df_a["subtype"], df_a["patients"])], fontsize=7.5)
+    axA.set_yticklabels(
+        [f"{s.split(' (')[1].rstrip(')')} (n={int(p)})" for s, p in zip(df_a["subtype"], df_a["patients"])],
+        fontsize=7.3
+    )
     axA.set_xlim(-0.6, len(markers) - 0.4)
     axA.set_ylim(-0.6, len(df_a) - 0.4)
     axA.invert_yaxis()
     axA.set_title("Stromal & myeloid marker profile (GSE178341)", loc="left", pad=6)
-    cbar = fig.colorbar(sc, ax=axA, fraction=0.036, pad=0.03, shrink=0.72)
+    cbar = fig.colorbar(sc, ax=axA, fraction=0.036, pad=0.03, shrink=0.76)
     cbar.outline.set_linewidth(0.5)
-    cbar.set_label("Scaled detection (z)", fontsize=6.9)
-    cbar.ax.tick_params(labelsize=6.4)
+    cbar.set_label("Scaled (z)", fontsize=6.7)
+    cbar.ax.tick_params(labelsize=6.2)
     for pref in [20, 60, 100]:
-        axA.scatter([], [], s=max(14.0, (pref / 100.0) * 235.0), c="#9AA3AD", edgecolors="#444850", lw=0.45, label=f"{pref}%")
-    axA.legend(title="% detected", title_fontsize=6.6, fontsize=6.5, ncol=3, loc="upper center",
-               bbox_to_anchor=(0.45, -0.22), frameon=False, columnspacing=0.9, handletextpad=0.3)
-    tag(axA, "a", dx=-0.32)
+        axA.scatter([], [], s=max(14.0, (pref / 100.0) * 185.0), c="#9AA3AD",
+                    edgecolors="#444850", lw=0.42, label=f"{pref}%")
+    axA.legend(title="% detected", title_fontsize=6.4, fontsize=6.3, ncol=3, loc="upper center",
+               bbox_to_anchor=(0.45, -0.21), frameon=False, columnspacing=0.8, handletextpad=0.25)
+    tag(axA, "a", dx=-0.30, dy=1.10)
 
-    # b: HERO PANEL — Visium HD 8 um (P1CRC, P2CRC, P5CRC) + Magnified 8 um Border Zoom-in ROI (NatGenet 2025 Fig. 4c!)
-    hd_files = [
-        ("P1CRC", RES / "03_visium/GSM8594567_P1CRC_map.npz"),
-        ("P2CRC", RES / "03_visium/GSM8594568_P2CRC_map.npz"),
-        ("P5CRC", RES / "03_visium/GSM8594569_P5CRC_map.npz"),
-    ]
-    sub_gs = gridspec.GridSpecFromSubplotSpec(2, 3, subplot_spec=gs[0, 5:], height_ratios=[1.35, 1.0], hspace=0.22, wspace=0.14)
-    for k, (name, npz_p) in enumerate(hd_files):
-        z = np.load(npz_p, allow_pickle=True)
-        xy = z["xy"]
-        signed = z["signed"]
-        co = z["co"]
-        cd8 = z["cd8"].astype(bool)
+    # b: Cross-lineage L-R replication (253 discovery hits)
+    axB = fig.add_subplot(top_gs[0, 1])
+    open_axes(axB, grid_axis="both")
+    axB.axhline(0, ls="--", lw=0.75, color="#B0B6BE", zorder=1)
+    axB.axvline(0, ls="--", lw=0.75, color="#B0B6BE", zorder=1)
+    p1 = lr_pri[(lr_pri["cohort"] == "GSE178341") & (lr_pri["tissue"] == "T")]
+    p2 = lr_pri[(lr_pri["cohort"] == "GSE132465") & (lr_pri["tissue"] == "T")]
+    pm = p1.merge(p2, on=["sender", "receiver", "ligand", "receptor"], suffixes=("", "_rep"))
+    is_rep = rep_df["replicated"].astype(str).str.lower() == "true"
+    axB.scatter(rep_df.loc[~is_rep, "rho"], rep_df.loc[~is_rep, "rep_rho"], s=16, color=N_ROSE, alpha=0.48,
+                edgecolors="none", label="Non-replicated (n = 252)", zorder=2)
+    col4 = rep_df[is_rep].iloc[0]
+    axB.scatter([col4["rho"]], [col4["rep_rho"]], s=95, color=N_BORDEAUX, marker="*", edgecolor="white", lw=0.55,
+                label="Replicated (q < 0.05)", zorder=5)
+    axB.annotate("COL4A2–ITGB5 (F→M)\nρ = 0.63 → 0.81, q = 0.014",
+                 xy=(col4["rho"], col4["rep_rho"]), xytext=(-0.48, 0.72),
+                 fontsize=6.8, fontweight="bold", color=N_BORDEAUX,
+                 arrowprops=dict(arrowstyle="->", color=N_BORDEAUX, lw=0.85))
+    spp = pm[(pm["ligand"] == "SPP1") & (pm["receptor"] == "ITGAV") & (pm["sender"] == "M")]
+    if len(spp):
+        r0 = spp.iloc[0]
+        axB.scatter([r0["rho"]], [r0["rho_rep"]], s=42, color=N_SLATE, marker="D", edgecolor="white", lw=0.65, zorder=5)
+        axB.annotate("SPP1–ITGAV (M→F)\nnot replicated", xy=(r0["rho"], r0["rho_rep"]),
+                     xytext=(-0.48, -0.56), fontsize=6.7, color=N_SLATE,
+                     arrowprops=dict(arrowstyle="->", color=N_SLATE, lw=0.8))
+    axB.set_xlim(-0.56, 0.92)
+    axB.set_ylim(-0.76, 1.05)
+    axB.set_xlabel("Discovery ρ (GSE178341, n = 42)")
+    axB.set_ylabel("Replication ρ (GSE132465, n = 18)")
+    axB.set_title("Cross-lineage ligand–receptor replication", loc="left", pad=6)
+    axB.legend(loc="lower right", fontsize=6.5)
+    tag(axB, "b", dx=-0.20, dy=1.10)
 
-        # Whole tissue top row (frameless pure white like NatGenet 2025 Fig. 4!)
-        axS = fig.add_subplot(sub_gs[0, k])
-        step = max(1, len(xy) // 36000)
-        xyp, sp, cp = xy[::step], signed[::step], co[::step]
-        epi = sp < 0
-        mst_ring = (~epi) & (cp > 0)
-        bg = (~epi) & (~mst_ring)
-        axS.scatter(xyp[bg, 0], xyp[bg, 1], s=0.3, c="#E2E5E9", alpha=0.65, rasterized=True)
-        axS.scatter(xyp[epi, 0], xyp[epi, 1], s=0.45, c=N_SLATE, alpha=0.78, rasterized=True)
-        axS.scatter(xyp[mst_ring, 0], xyp[mst_ring, 1], s=0.85, c=N_TERRA, alpha=0.88, rasterized=True)
-
-        # Pick the most informative 750 x 750 um border ROI (highest interface + CD8A density!)
-        cd8_border = xy[(signed >= 0) & (signed <= 80) & cd8]
-        if len(cd8_border) >= 5:
-            # Find bin with most nearby CD8+ and interface bins
-            cand = xy[(signed >= -20) & (signed <= 60) & (co > 0)]
-            if len(cand) > 400:
-                cand = cand[:: max(1, len(cand) // 400)]
-            best_score, cx, cy = -1.0, float(np.median(cd8_border[:, 0])), float(np.median(cd8_border[:, 1]))
-            half = 380.0
-            for px, py in cand:
-                n_cd8 = np.sum((np.abs(cd8_border[:, 0] - px) <= half) & (np.abs(cd8_border[:, 1] - py) <= half))
-                if n_cd8 > best_score:
-                    best_score, cx, cy = float(n_cd8), float(px), float(py)
-        else:
-            border_pts = xy[(~(signed < 0)) & (co > 0) & (signed < 60)]
-            cx, cy = np.median(border_pts, axis=0) if len(border_pts) else np.median(xy, axis=0)
-            half = 380.0
-        rect = Rectangle((cx - half, cy - half), 2 * half, 2 * half, fill=False, edgecolor="#111111", lw=1.0, zorder=6)
-        axS.add_patch(rect)
-        axS.invert_yaxis()
-        axS.set_aspect("equal")
-        axS.axis("off")
-        # Crisp 1 mm scale bar
-        x0 = xyp[:, 0].min() + 0.04 * (xyp[:, 0].max() - xyp[:, 0].min())
-        y0 = xyp[:, 1].max() - 0.05 * (xyp[:, 1].max() - xyp[:, 1].min())
-        axS.plot([x0, x0 + 1000], [y0, y0], color="#111111", lw=2.0)
-        axS.text(x0 + 500, y0 - 170, "1 mm", ha="center", va="bottom", fontsize=6.2, fontweight="bold")
-        axS.set_title(f"{name} (8 µm HD)", fontsize=8.0, pad=2)
-        if k == 0:
-            tag(axS, "b", dx=-0.10, dy=1.18)
-
-        # High-magnification 8 um border zoom-in inset (showing epithelial + CAF/TAM ring + CD8A+ cells!)
-        axZ = fig.add_subplot(sub_gs[1, k])
-        in_roi = (xy[:, 0] >= cx - half) & (xy[:, 0] <= cx + half) & (xy[:, 1] >= cy - half) & (xy[:, 1] <= cy + half)
-        xyr, sr, cr, tr = xy[in_roi], signed[in_roi], co[in_roi], cd8[in_roi]
-        epi_r = sr < 0
-        ring_r = (~epi_r) & (cr > 0)
-        bg_r = (~epi_r) & (~ring_r)
-        axZ.scatter(xyr[bg_r, 0], xyr[bg_r, 1], s=1.6, c="#E5E8EC", marker="s", alpha=0.8, rasterized=True)
-        axZ.scatter(xyr[epi_r, 0], xyr[epi_r, 1], s=1.9, c=N_SLATE, marker="s", alpha=0.82, rasterized=True)
-        axZ.scatter(xyr[ring_r, 0], xyr[ring_r, 1], s=2.4, c=N_TERRA, marker="s", alpha=0.90, rasterized=True)
-        axZ.scatter(xyr[tr, 0], xyr[tr, 1], s=6.5, c="#1D8348", edgecolor="white", lw=0.25, zorder=5, rasterized=True)
-        axZ.set_xlim(cx - half, cx + half)
-        axZ.set_ylim(cy + half, cy - half)
-        axZ.set_aspect("equal")
-        axZ.set_xticks([])
-        axZ.set_yticks([])
-        for sp_ax in axZ.spines.values():
-            sp_ax.set_visible(True)
-            sp_ax.set_color("#22252A")
-            sp_ax.set_linewidth(0.7)
-        # 200 um scale bar in zoom box
-        axZ.plot([cx - half + 40, cx - half + 240], [cy + half - 45, cy + half - 45], color="#111111", lw=1.8)
-        axZ.text(cx - half + 140, cy + half - 70, "200 µm", ha="center", va="bottom", fontsize=5.8, fontweight="bold")
-        if k == 1:
-            hs = [
-                Line2D([0], [0], marker="s", color="w", markerfacecolor=N_SLATE, ms=5.0, label="Epithelial"),
-                Line2D([0], [0], marker="s", color="w", markerfacecolor=N_TERRA, ms=5.0, label="CAF+TAM interface"),
-                Line2D([0], [0], marker="o", color="w", markerfacecolor="#1D8348", ms=5.0, label="CD8A+ bin"),
-                Line2D([0], [0], marker="s", color="w", markerfacecolor="#E2E5E9", ms=5.0, label="Other stroma"),
-            ]
-            axZ.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=4, fontsize=6.6, frameon=False, columnspacing=0.9)
-
-    # c: Connected Dumbbell / Dot-Whisker Comparison (8 um HD vs 125 um Visium) — modern Nature style!
-    axC = fig.add_subplot(gs[1, :5])
+    # c: Connected Dumbbell Comparison (8 um HD vs 125 um Visium)
+    axC = fig.add_subplot(top_gs[0, 2])
     open_axes(axC, grid_axis="x")
     axC.axvline(1.0, ls="--", lw=0.85, color="#888D96", zorder=1)
     hd_g = grad[grad["study"] == "GSE280318"].copy()
@@ -537,58 +627,196 @@ def build_fig2():
             axC.axhspan(i - 0.42, i + 0.42, color=N_GREY_BG, zorder=0)
         m_hd = hd_g[c].mean()
         m_vis = vis_g[c].mean()
-        axC.plot([m_hd, m_vis], [i, i], color="#B5BCC4", lw=2.0, zorder=2)
+        axC.plot([m_hd, m_vis], [i, i], color="#B5BCC4", lw=1.9, zorder=2)
         axC.scatter(hd_g[c].values, np.full(len(hd_g), i) + np.linspace(-0.12, 0.12, len(hd_g)),
-                    s=18, color=N_TERRA, alpha=0.45, edgecolors="none", zorder=3)
+                    s=17, color=N_TERRA, alpha=0.45, edgecolors="none", zorder=3)
         axC.scatter(vis_g[c].values, np.full(len(vis_g), i) + np.linspace(-0.12, 0.12, len(vis_g)),
-                    s=18, color=N_SLATE, alpha=0.45, edgecolors="none", zorder=3)
-        axC.scatter([m_hd], [i], s=68, color=N_TERRA, edgecolor="white", lw=0.9,
-                    label="Visium HD 8 µm (50 µm band, n = 3)" if i == 0 else None, zorder=5)
-        axC.scatter([m_vis], [i], s=68, color=N_SLATE, edgecolor="white", lw=0.9,
-                    label="Standard Visium (125 µm band, n = 4)" if i == 0 else None, zorder=5)
-        axC.text(m_hd, i + 0.24, f"{m_hd:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=N_BORDEAUX)
-        axC.text(m_vis, i + 0.24, f"{m_vis:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=N_SLATE)
+                    s=17, color=N_SLATE, alpha=0.45, edgecolors="none", zorder=3)
+        axC.scatter([m_hd], [i], s=62, color=N_TERRA, edgecolor="white", lw=0.85,
+                    label="Visium HD 8 µm (n = 3)" if i == 0 else None, zorder=5)
+        axC.scatter([m_vis], [i], s=62, color=N_SLATE, edgecolor="white", lw=0.85,
+                    label="Standard Visium 125 µm (n = 4)" if i == 0 else None, zorder=5)
+        axC.text(m_hd, i + 0.24, f"{m_hd:.2f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=N_BORDEAUX)
+        axC.text(m_vis, i + 0.24, f"{m_vis:.2f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=N_SLATE)
     axC.set_yticks(range(len(cats)))
-    axC.set_yticklabels(cats, fontsize=7.8)
+    axC.set_yticklabels(cats, fontsize=7.5)
     axC.set_xlim(0.05, 1.85)
     axC.set_ylim(-0.55, 2.75)
     axC.set_xlabel("Inner / outer epithelial boundary ratio")
     axC.set_title("Subcellular 8 µm HD resolves boundary exclusion", loc="left", pad=6)
-    axC.legend(loc="lower right", fontsize=6.8)
-    tag(axC, "c", dx=-0.24)
+    axC.legend(loc="lower right", fontsize=6.5)
+    tag(axC, "c", dx=-0.22, dy=1.10)
 
-    # d: Cross-lineage L-R replication (253 discovery hits) — airy white Nature scatter
-    axD = fig.add_subplot(gs[1, 6:])
-    open_axes(axD, grid_axis="both")
-    axD.axhline(0, ls="--", lw=0.75, color="#B0B6BE", zorder=1)
-    axD.axvline(0, ls="--", lw=0.75, color="#B0B6BE", zorder=1)
-    p1 = lr_pri[(lr_pri["cohort"] == "GSE178341") & (lr_pri["tissue"] == "T")]
-    p2 = lr_pri[(lr_pri["cohort"] == "GSE132465") & (lr_pri["tissue"] == "T")]
-    pm = p1.merge(p2, on=["sender", "receiver", "ligand", "receptor"], suffixes=("", "_rep"))
-    is_rep = rep_df["replicated"].astype(str).str.lower() == "true"
-    axD.scatter(rep_df.loc[~is_rep, "rho"], rep_df.loc[~is_rep, "rep_rho"], s=18, color=N_ROSE, alpha=0.48,
-                edgecolors="none", label="Non-replicated discovery hits (n = 252)", zorder=2)
-    col4 = rep_df[is_rep].iloc[0]
-    axD.scatter([col4["rho"]], [col4["rep_rho"]], s=105, color=N_BORDEAUX, marker="*", edgecolor="white", lw=0.6,
-                label="Replicated (rep q < 0.05)", zorder=5)
-    axD.annotate("COL4A2–ITGB5 (F→M)\nρ = 0.63 → 0.81, q = 0.014",
-                 xy=(col4["rho"], col4["rep_rho"]), xytext=(0.04, 0.82),
-                 fontsize=7.0, fontweight="bold", color=N_BORDEAUX,
-                 arrowprops=dict(arrowstyle="->", color=N_BORDEAUX, lw=0.85))
-    spp = pm[(pm["ligand"] == "SPP1") & (pm["receptor"] == "ITGAV") & (pm["sender"] == "M")]
-    if len(spp):
-        r0 = spp.iloc[0]
-        axD.scatter([r0["rho"]], [r0["rho_rep"]], s=46, color=N_SLATE, marker="D", edgecolor="white", lw=0.7, zorder=5)
-        axD.annotate("SPP1–ITGAV (M→F)\nnot replicated", xy=(r0["rho"], r0["rho_rep"]),
-                     xytext=(0.04, -0.50), fontsize=6.9, color=N_SLATE,
-                     arrowprops=dict(arrowstyle="->", color=N_SLATE, lw=0.8))
-    axD.set_xlim(-0.56, 0.90)
-    axD.set_ylim(-0.76, 1.04)
-    axD.set_xlabel("Discovery Spearman ρ (GSE178341, n = 42)")
-    axD.set_ylabel("Replication Spearman ρ (GSE132465, n = 18)")
-    axD.set_title("Cross-lineage ligand–receptor replication", loc="left", pad=6)
-    axD.legend(loc="lower right", fontsize=6.8)
-    tag(axD, "d", dx=-0.16)
+    # -------------------------------------------------------------------------
+    # BOTTOM HERO STAGE (d, e, f): Real H&E-Backed Whole-Tissue Visium HD
+    #   + White Dashed ROI + Bold Charcoal Dashed Callout Lines + Magnified Micro-Spots
+    # -------------------------------------------------------------------------
+    bot_gs = gridspec.GridSpecFromSubplotSpec(
+        2, 3, subplot_spec=outer[1], height_ratios=[1.12, 0.92], hspace=0.14, wspace=0.10
+    )
+    hd_samples = [
+        ("GSM8594567_P1CRC", "P1CRC", "d"),
+        ("GSM8594568_P2CRC", "P2CRC", "e"),
+        ("GSM8594569_P5CRC", "P5CRC", "f"),
+    ]
+    # Clean, vibrant-yet-refined microscopy overlay palette matching modern H&E overlays
+    C_EPI = "#3D9CD6"       # Cerulean blue — tumor epithelium
+    C_EPI_EDGE = "#66B6E0"  # Soft sky blue — boundary epithelium
+    C_MST_HI = "#C86026"    # Burnt terracotta — dense MST barrier (CAF+TAM)
+    C_MST_MD = "#D9963B"    # Warm ochre — moderate MST barrier
+    C_CD8_OUT = "#359E56"   # Emerald leaf green — outer CD8A+ T cell (excluded)
+    C_CD8_IN = "#1B7A78"    # Deep teal — rare intra-epithelial CD8A+ T cell
+
+    for col, (sid, short, panel_tag) in enumerate(hd_samples):
+        he_rgb, T = _load_lab_matched_he(sid)
+        z = np.load(RES / f"03_visium/{sid}_map.npz", allow_pickle=True)
+        xy = z["xy"]
+        signed = z["signed"]
+        co = z["co"]
+        cd8 = z["cd8"].astype(bool)
+
+        px = _map_um_to_tif(xy, T)
+        # Pixel scale (TIFF pixels per micron)
+        px_per_um = float(np.hypot(T[0, 0], T[1, 0]))
+
+        # Capture area extent including subtle softened fiducial frame
+        pad_fid = 148.0
+        x0_all, x1_all = float(px[:, 0].min() - pad_fid), float(px[:, 0].max() + pad_fid)
+        y0_all, y1_all = float(px[:, 1].min() - pad_fid), float(px[:, 1].max() + pad_fid)
+
+        # Select triad ROI (640 x 416 um) with epithelium + MST barrier + outer CD8A+ T cells
+        rx0, rx1, ry0, ry1 = _select_triad_roi(xy, signed, co, cd8, roi_w=640.0, roi_h=416.0)
+        corners_px = _map_um_to_tif(np.array([[rx0, ry0], [rx1, ry0], [rx1, ry1], [rx0, ry1]]), T)
+        px0, px1 = float(corners_px[:, 0].min()), float(corners_px[:, 0].max())
+        py0, py1 = float(corners_px[:, 1].min()), float(corners_px[:, 1].max())
+
+        # Whole-tissue H&E + semi-transparent spatial overlay
+        axS = fig.add_subplot(bot_gs[0, col])
+        axS.imshow(he_rgb)
+        # Layer 1: Epithelium (cerulean blue, semi-transparent so H&E crypts remain crisp)
+        idx_e = np.where(signed < 0)[0][::4]
+        axS.scatter(px[idx_e, 0], px[idx_e, 1], s=0.35, c=C_EPI, alpha=0.40, linewidths=0, rasterized=True)
+        # Layer 2: MST CAF+TAM barrier (terracotta/ochre)
+        idx_m = np.where((signed >= -16) & (co >= 0.35))[0][::3]
+        axS.scatter(px[idx_m, 0], px[idx_m, 1], s=0.55, c=C_MST_HI, alpha=0.58, linewidths=0, rasterized=True)
+        # Layer 3: CD8A+ T cells (emerald green)
+        idx_t = np.where(cd8)[0]
+        axS.scatter(px[idx_t, 0], px[idx_t, 1], s=1.05, c=C_CD8_OUT, alpha=0.76, linewidths=0, rasterized=True)
+
+        # White dashed ROI selection box with subtle charcoal under-stroke
+        axS.add_patch(Rectangle((px0, py0), px1 - px0, py1 - py0,
+                                facecolor="none", edgecolor="#1E2024", lw=2.3, ls="--", alpha=0.38, zorder=9))
+        axS.add_patch(Rectangle((px0, py0), px1 - px0, py1 - py0,
+                                facecolor="none", edgecolor="white", lw=1.45, ls="--", zorder=10))
+
+        # Clean 1 mm scale bar positioned cleanly inside lower-left capture corner
+        sb_len = 1000.0 * px_per_um
+        sb_x = x0_all + 0.095 * (x1_all - x0_all)
+        sb_y = y1_all - 0.105 * (y1_all - y0_all)
+        axS.plot([sb_x, sb_x + sb_len], [sb_y, sb_y], color="white", lw=3.6, solid_capstyle="butt", zorder=11)
+        axS.plot([sb_x, sb_x + sb_len], [sb_y, sb_y], color="#22252A", lw=1.9, solid_capstyle="butt", zorder=12)
+        axS.text(sb_x + sb_len * 0.5, sb_y - 24, "1 mm", ha="center", va="bottom",
+                 fontsize=6.4, fontweight="bold", color="#22252A",
+                 bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88), zorder=12)
+
+        axS.set_xlim(x0_all, x1_all)
+        axS.set_ylim(y1_all, y0_all)
+        axS.set_aspect("equal")
+        axS.axis("off")
+
+        # Per-sample CD8 inner/outer ratio subtitle directly from gradient.tsv
+        gr_row = hd_g[hd_g["sample"].str.contains(short)]
+        cd8_rat_txt = f"  ·  CD8 in/out = {gr_row['CD8_ratio'].iloc[0]:.2f}" if len(gr_row) else ""
+        axS.set_title(f"{short} (Visium HD 8 µm{cd8_rat_txt})", fontsize=8.4, fontweight="bold", color=N_INK, pad=4)
+        tag(axS, panel_tag, dx=-0.06, dy=1.06)
+
+        # Magnified ROI inset on real H&E with semi-transparent 24 um circular micro-spots
+        axZ = fig.add_subplot(bot_gs[1, col])
+        axZ.imshow(he_rgb, interpolation="bicubic")
+
+        in_roi = (xy[:, 0] >= rx0 - 16) & (xy[:, 0] <= rx1 + 16) & (xy[:, 1] >= ry0 - 16) & (xy[:, 1] <= ry1 + 16)
+        xy_r, sig_r, co_r, cd8_r = xy[in_roi], signed[in_roi], co[in_roi], cd8[in_roi]
+
+        # Aggregate native 8 um bins into 24 um (3x3) circular micro-spots for crystal-clear H&E overlay
+        step_um = 24.0
+        gx = np.floor((xy_r[:, 0] - rx0) / step_um).astype(int)
+        gy = np.floor((xy_r[:, 1] - ry0) / step_um).astype(int)
+        keys = gx * 10000 + gy
+        ukeys, inv = np.unique(keys, return_inverse=True)
+
+        spot_r_px = 0.455 * step_um * px_per_um  # Crisp slight spacing between adjacent circles so H&E shines through
+        cx_l, cy_l, col_l, alp_l = [], [], [], []
+        for k_i in range(len(ukeys)):
+            m = inv == k_i
+            if m.sum() < 2:
+                continue
+            sx = float(xy_r[m, 0].mean())
+            sy = float(xy_r[m, 1].mean())
+            epi_frac = float((sig_r[m] < 0).mean())
+            co_mean = float(co_r[m].mean())
+            has_cd8 = bool(cd8_r[m].any())
+            if has_cd8:
+                c = C_CD8_OUT if epi_frac < 0.5 else C_CD8_IN
+                a = 0.78
+            elif co_mean >= 0.34 and epi_frac < 0.65:
+                c = C_MST_HI if co_mean >= 0.48 else C_MST_MD
+                a = 0.70
+            elif epi_frac >= 0.50:
+                c = C_EPI if epi_frac >= 0.80 else C_EPI_EDGE
+                a = 0.60
+            else:
+                # Keep low-signal stroma nearly transparent so H&E histology remains fully visible
+                continue
+            cx_l.append(sx)
+            cy_l.append(sy)
+            col_l.append(c)
+            alp_l.append(a)
+
+        if cx_l:
+            spots_px = _map_um_to_tif(np.column_stack([cx_l, cy_l]), T)
+            for (sp_x, sp_y), c_hex, alp in zip(spots_px, col_l, alp_l):
+                axZ.add_patch(Circle((sp_x, sp_y), radius=spot_r_px, facecolor=c_hex,
+                                     edgecolor="none", alpha=alp, zorder=4))
+
+        # Crisp 100 um scale bar inside magnified ROI
+        sb_z_len = 100.0 * px_per_um
+        sb_zx = px1 - sb_z_len - 0.05 * (px1 - px0)
+        sb_zy = py1 - 0.075 * (py1 - py0)
+        axZ.plot([sb_zx, sb_zx + sb_z_len], [sb_zy, sb_zy], color="white", lw=3.0, solid_capstyle="butt", zorder=11)
+        axZ.plot([sb_zx, sb_zx + sb_z_len], [sb_zy, sb_zy], color="#22252A", lw=1.6, solid_capstyle="butt", zorder=12)
+        axZ.text(sb_zx + sb_z_len * 0.5, sb_zy - 3.2, "100 µm", ha="center", va="bottom",
+                 fontsize=6.2, fontweight="bold", color="#22252A",
+                 bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.80), zorder=12)
+
+        axZ.set_xlim(px0, px1)
+        axZ.set_ylim(py1, py0)
+        axZ.set_aspect("equal")
+        axZ.set_xticks([])
+        axZ.set_yticks([])
+        for sp_ax in axZ.spines.values():
+            sp_ax.set_visible(True)
+            sp_ax.set_color("#C6CBD2")
+            sp_ax.set_linewidth(0.75)
+
+        # Bold dark-charcoal dashed callout lines connecting ROI bottom corners -> inset top corners
+        for (xA, yA), (xB, yB) in [((px0, py1), (px0, py0)), ((px1, py1), (px1, py0))]:
+            fig.add_artist(ConnectionPatch(
+                xyA=(xA, yA), coordsA=axS.transData,
+                xyB=(xB, yB), coordsB=axZ.transData,
+                color="#333740", linestyle="--", linewidth=1.65, zorder=20
+            ))
+
+    # Clean unified legend bar underneath the 3 magnified H&E insets
+    hs = [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_EPI, alpha=0.75, ms=7.2, label="Tumor epithelium"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_MST_MD, alpha=0.80, ms=7.2, label="MST barrier (moderate)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_MST_HI, alpha=0.82, ms=7.2, label="MST barrier (high CAF+TAM)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_CD8_OUT, alpha=0.85, ms=7.2, label="Outer CD8A+ T cell (excluded)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_CD8_IN, alpha=0.85, ms=7.2, label="Inner CD8A+ T cell"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="none", ms=0, label="(Insets: 24 µm micro-spots overlaid on real H&E)"),
+    ]
+    fig.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.52, 0.008),
+               ncol=6, fontsize=7.0, frameon=False, columnspacing=1.1, handletextpad=0.35)
 
     save_dual(fig, OUT / "02_RNA_spatial")
 
