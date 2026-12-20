@@ -1,0 +1,9 @@
+uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)
+uv pip compile --python-platform x86_64-pc-windows-msvc --python-version <3.11|3.12> --only-binary :all: --index-strategy unsafe-best-match 05_gpu_pipeline/requirements_win_cu128.txt
+Python 3.11
+Resolved 65 packages in 68ms
+Python 3.12
+Resolved 66 packages in 13ms
+8 PowerShell blocks parsed. Static grammar only.
+Parser: tree-sitter 0.27.0 / tree-sitter-powershell 0.26.4
+Mac only. Package resolution and syntax checks do not test Windows or GPU operation.

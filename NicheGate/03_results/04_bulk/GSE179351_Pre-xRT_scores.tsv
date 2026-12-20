@@ -1,0 +1,13 @@
+id	title	source	tissue	cancer type	time point	sequencning run	matrix_match	patient	BOR	geo_crc	S9_crc	S10_pdac	response	CAF	TAM	CD8	Epi	MST	cohort
+X4.Pre.xRT	4-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	4	PR	True	True	False	1	0.9178512782	1.207318844	1.810016345	-0.3646998632	1.32695694	GSE179351_Pre-xRT
+X12.Pre.xRT	12-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	12	PD	True	True	False	0	0.9227000455	0.5971367118	-0.5678997164	0.6252896026	0.9489865833	GSE179351_Pre-xRT
+X18.Pre.xRT	18-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	18	PD	True	True	False	0	-0.2646740293	-0.2096652576	-0.08748950739	0.4664372289	-0.2961776106	GSE179351_Pre-xRT
+X25.Pre.xRT	25-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	25	PD	True	True	False	0	-0.1622351723	-0.102108346	-0.523722452	0.6164845288	-0.1650561819	GSE179351_Pre-xRT
+X7.Pre.xRT	7-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	7	SD	True	True	False	0	0.08165918266	1.007390327	0.7221700181	0.2673876052	0.680002881	GSE179351_Pre-xRT
+X27.Pre.xRT	27-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	27	PD	True	True	False	0	-0.3983443411	-1.476255127	0.1294368698	0.1105534527	-1.170500539	GSE179351_Pre-xRT
+X30.Pre.xRT	30-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	30	PD	True	True	False	0	0.1107944977	0.07343165478	0.06947064333	0.630653003	0.1150308717	GSE179351_Pre-xRT
+X36.Pre.xRT	36-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	36	PD	True	True	False	0	-2.098765002	-0.84170795	-0.9907857579	0.4786317462	-1.836032302	GSE179351_Pre-xRT
+X68.Pre.xRT	68-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	68	PD	True	True	False	0	0.9918012497	0.6754417477	1.352722468	-0.3892270119	1.041027089	GSE179351_Pre-xRT
+X71.Pre.xRT	71-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	71	PD	True	True	False	0	-0.728560588	-1.094498693	-0.9907857579	-2.711840918	-1.138318829	GSE179351_Pre-xRT
+X73.Pre.xRT	73-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	73	PD	True	True	False	0	-0.2246326818	-0.1847699492	-0.4670299032	-0.0825736393	-0.2556311407	GSE179351_Pre-xRT
+X74.Pre.xRT	74-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	74	PD	True	True	False	0	0.8524055606	0.3482860367	-0.4561032489	0.3529042655	0.7497122379	GSE179351_Pre-xRT

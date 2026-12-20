@@ -1,0 +1,43 @@
+Warning: namespace ‘DESeq’ is not available and has been replaced
+by .GlobalEnv when processing object ‘cds’
+[1] "CountDataSet"
+attr(,"package")
+[1] "DESeq"
+ [1] ".__classVersion__"      "fitInfo"                "dispTable"             
+ [4] "multivariateConditions" "assayData"              "phenoData"             
+ [7] "featureData"            "experimentData"         "annotation"            
+[10] "protocolData"           "class"                  "sessionInfo"           
+ [1] "Best Confirmed Overall Response" "binaryResponse"                 
+ [3] "Enrollment IC"                   "IC Level"                       
+ [5] "TC Level"                        "Immune phenotype"               
+ [7] "FMOne mutation burden per MB"    "Sex"                            
+ [9] "Race"                            "Intravesical BCG administered"  
+[11] "Baseline ECOG Score"             "Tobacco Use History"            
+[13] "Met Disease Status"              "Sample age"                     
+[15] "Tissue"                          "Received platinum"              
+[17] "Sample collected pre-platinum"   "Neoantigen burden per MB"       
+[19] "sizeFactor"                      "ANONPT_ID"                      
+[21] "os"                              "censOS"                         
+[23] "Lund"                            "Lund2"                          
+[25] "TCGA Subtype"                   
+          entrez_id  symbol n_exons length source  Symbol
+1                 1    A1BG       8   1766   IGIS    A1BG
+10               10    NAT2       2   1317   IGIS    NAT2
+100             100     ADA      26   3386   IGIS     ADA
+1000           1000    CDH2      18   4504   IGIS    CDH2
+10000         10000    AKT3      99  39468   IGIS    AKT3
+100008586 100008586 GAGE12F       5    598   IGIS GAGE12F
+[1] "SAMf2ce197162ce" "SAM698d8d76b934" "SAMc1b27bc16435" "SAM85e41e7f33f9"
+ [1] "Best Confirmed Overall Response" "binaryResponse"                 
+ [3] "Enrollment IC"                   "IC Level"                       
+ [5] "TC Level"                        "Immune phenotype"               
+ [7] "FMOne mutation burden per MB"    "Sex"                            
+ [9] "Race"                            "Intravesical BCG administered"  
+[11] "Baseline ECOG Score"             "Tobacco Use History"            
+[13] "Met Disease Status"              "Sample age"                     
+[15] "Tissue"                          "Received platinum"              
+[17] "Sample collected pre-platinum"   "Neoantigen burden per MB"       
+[19] "sizeFactor"                      "ANONPT_ID"                      
+[21] "os"                              "censOS"                         
+[23] "Lund"                            "Lund2"                          
+[25] "TCGA Subtype"                   

@@ -1,0 +1,7 @@
+200 02_data/sources/clinical.zip 0 None 4742252
+200 02_data/sources/orion_git.json 0 None None
+200 02_data/sources/orion_supp.xml 0 None None
+200 02_data/sources/codex_git.json 0 None 843
+206 02_data/spatial_protein/orion/P37_S44-CRC12.csv 33554432 bytes 33554432-357107250/357107251 323552819
+200 02_data/spatial_protein/orion/P37_S67-CRC30.csv 0 None 415400701
+01_scripts/aux.sh: line 2: 80153 Terminated: 15          python -u 01_scripts/fetch.py orion 12

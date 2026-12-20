@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Volumes/dataset/NicheGate/01_scripts/01_spatial_niche_gate1.py", line 130, in <module>
+    else:run(p)
+         ^^^^^^
+  File "/Volumes/dataset/NicheGate/01_scripts/01_spatial_niche_gate1.py", line 117, in run
+    a,b,c,g=analyze(*args,rad=rad,band=band)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: analyze() missing 1 required positional argument: 'threshold'

@@ -1,0 +1,187 @@
+MISSONI 90 {'count': 59.0, 'mean': 17.622033898305087, 'std': 12.490065953231491, 'min': 0.4, '25%': 4.85, '50%': 17.1, '75%': 27.05, 'max': 50.9} {0.0: 57, 1.0: 28, nan: 5} {'primary': 76, 'metastasis': 39}
+BRAF 165 {'count': 141.0, 'mean': 9.9510078387458, 'std': 11.429298254624008, 'min': 0.460526315789474, '25%': 3.68421052631579, '50%': 6.28289473684211, '75%': 12.0065789473684, 'max': 88.2236842105263} {1.0: 116, 0.0: 44, nan: 5} {'primary': 153, 'metastasis': 81}
+VALENTINO 176 {'count': 176.0, 'mean': 402.375, 'std': 305.93656905593076, 'min': 0.0, '25%': 200.0, '50%': 313.5, '75%': 532.75, 'max': 1390.0} {1.0: 112, 0.0: 63, nan: 1} {'unspecified': 174, 'metastasis': 2, 'primary': 2}
+TCGA 624 616 37 24 {0: 253, 1: 91, 2: 88, 3: 95, 4: 89}
+CPTAC 178 369 97 97 96 209 set()
+Orion Recurrence  0.0  1.0
+PFSCensor           
+0.0           1   24
+1.0          14    1 Death     0.0  1.0
+OSCensor          
+0.0         1   15
+1.0        24    0
+nested GSM expression max abs diff 0.0
+CRC20 0 67
+CRC40 0 87
+Strip 40 87
+                             0
+platform                 Strip
+patients                    40
+regions                     40
+cells                  1335530
+eligible                    17
+nests                       87
+paired_FE_patients          12
+paired_slides               12
+paired_nests                82
+informative_patients        12
+paired_delta          -0.15025
+paired_p              0.677246
+zero_counts            0.45122
+beta                 -0.209006
+lo                   -0.422537
+hi                    0.004526
+p                     0.054237
+unadjusted_beta      -0.143147
+MST_beta             -0.051726
+MST_p                 0.838163
+perm_median          -0.162189
+perm_p                     0.1
+count_patients               5
+count_nests                 31
+count_slope           0.342673
+count_lo             -0.637097
+count_hi              1.322443
+count_p               0.386507
+pt_rho                0.019608
+pt_p                  0.940458
+q                     0.054237
+supported                False
+reg010_B 0 17
+reg020_B 1 38
+reg030_B 1 60
+reg040_B 0 87
+reg050_B 1 117
+reg060_B 0 134
+reg070_B 1 152
+CODEX 140 152
+33 9 122
+41 7 221
+49 1 336
+61 3 408
+73 6 498
+138 17 635
+149 6 744
+160 10 894
+IMC 163 914
+CRC12 282 282
+CRC25 45 327
+CRC30 173 500
+CRC33_01 162 662
+Orion 4 662
+/Volumes/dataset/NicheGate/.deps/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+                             0         1         2
+platform                 CODEX       IMC     Orion
+patients                    35        52         4
+regions                    140       163         4
+cells                   251028    882369   2396547
+eligible                    33        52         4
+nests                      152       914       662
+paired_FE_patients          26        51         4
+paired_slides               41       133         4
+paired_nests               116       892       662
+informative_patients        24        51         4
+paired_delta         -0.577397 -0.306876  -1.12362
+paired_p               0.12084  0.102894     0.875
+zero_counts           0.198276  0.078475  0.326284
+beta                 -0.054559 -0.066212 -0.117483
+lo                   -0.229104   -0.1028 -0.333471
+hi                    0.119986 -0.029623  0.098505
+p                     0.525589  0.000656  0.181875
+unadjusted_beta      -0.088226 -0.064611 -0.069888
+MST_beta             -0.107173 -0.276443  0.026414
+MST_p                 0.740941  0.006135  0.814157
+perm_median          -0.001193 -0.046699 -0.110143
+perm_p                    0.26      0.13       0.2
+count_patients              15        51         4
+count_nests                 63       787       446
+count_slope          -0.157805 -0.019989 -0.025102
+count_lo             -0.483553 -0.071536 -0.117107
+count_hi              0.167943  0.031558  0.066903
+count_p                0.31641  0.439717  0.449125
+pt_rho               -0.040775  0.015538      -0.4
+pt_p                  0.821747   0.91294       0.6
+q                     0.525589  0.001969  0.272813
+supported                False     False     False
+reg010_B 0 17
+reg020_B 1 38
+reg030_B 1 60
+reg040_B 0 86
+reg050_B 1 115
+reg060_B 0 132
+reg070_B 1 150
+CODEX_20_40 140 150
+33 9 122
+41 7 220
+49 1 335
+61 3 407
+73 6 497
+138 17 634
+149 6 742
+160 10 892
+IMC_20_40 163 912
+CRC12 278 278
+CRC25 45 323
+CRC30 173 496
+CRC33_01 162 658
+Orion_20_40 4 658
+reg010_B 0 17
+reg020_B 1 38
+reg030_B 1 60
+reg040_B 0 87
+reg050_B 1 117
+reg060_B 0 135
+reg070_B 1 153
+CODEX_40_75 140 153
+33 9 122
+41 7 221
+49 1 337
+61 3 409
+73 6 499
+138 17 636
+149 6 745
+160 10 895
+IMC_40_75 163 915
+CRC12 284 284
+CRC25 45 329
+CRC30 173 502
+CRC33_01 162 664
+Orion_40_75 4 664
+/Volumes/dataset/NicheGate/.deps/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+/Volumes/dataset/NicheGate/.deps/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+                                0          1            2            3          4            5
+platform              CODEX_20_40  IMC_20_40  Orion_20_40  CODEX_40_75  IMC_40_75  Orion_40_75
+patients                       35         52            4           35         52            4
+regions                       140        163            4          140        163            4
+cells                      251028     882369      2396547       251028     882369      2396547
+eligible                       33         52            4           33         52            4
+nests                         150        912          658          153        915          664
+paired_FE_patients             26         51            4           26         51            4
+paired_slides                  41        133            4           41        133            4
+paired_nests                  115        890          658          116        893          664
+informative_patients           22         51            4           25         51            4
+paired_delta            -0.712773  -0.072947    -1.360363    -0.237654  -0.147154    -0.004569
+paired_p                 0.054245   0.320424        0.625     0.395711   0.043874          1.0
+zero_counts              0.234783   0.098876     0.343465     0.137931    0.06271     0.298193
+beta                    -0.191893  -0.073724    -0.209128     0.000996  -0.056007    -0.100417
+lo                      -0.401633   -0.12901    -0.579024    -0.144474  -0.094751    -0.293963
+hi                       0.017848  -0.018439     0.160768     0.146466  -0.017262     0.093129
+p                        0.071206   0.009983     0.169806      0.98886    0.00548     0.197275
+unadjusted_beta         -0.212542  -0.069177    -0.176795    -0.022647  -0.065767    -0.049563
+MST_beta                -0.230756   -0.21918    -0.021153    -0.137106  -0.332519     0.065409
+MST_p                    0.311191   0.002752     0.854337     0.683309   0.006283     0.567016
+perm_median             -0.082621   -0.05564    -0.159481     0.009252  -0.039425    -0.092259
+perm_p                       0.14       0.31         0.01         0.87       0.21         0.12
+count_patients                 15         51            4           16         51            4
+count_nests                    61        773          432           70        804          466
+count_slope                -0.583  -0.044663     0.048513     -0.05823  -0.019511    -0.045043
+count_lo                -1.366261  -0.132451    -0.162514    -0.342094  -0.068747    -0.108947
+count_hi                 0.200261   0.043124      0.25954     0.225634   0.029725      0.01886
+count_p                  0.132715   0.311754     0.517372     0.668174   0.429824     0.110633
+pt_rho                  -0.075201   0.023564         -0.4    -0.000668   -0.01016         -0.2
+pt_p                     0.677463   0.868305          0.6     0.997054   0.943013          0.8
+q                        0.142413   0.029949      0.23673      0.98886   0.029949      0.23673
+supported                   False      False        False        False      False        False

@@ -1,0 +1,72 @@
+02_data/CRC/Spatial_VisiumHD/GSE280318_VisiumHD/GSM8594567_P1CRC/GSM8594567_P1CRC_tissue_positions.parquet.gz barcode: string not null
+in_tissue: uint8 not null
+array_row: uint32 not null
+array_col: uint32 not null
+pxl_row_in_fullres: double not null
+pxl_col_in_fullres: double not null
+702244
+02_data/CRC/Spatial_VisiumHD/GSE280318_VisiumHD/GSM8594567_P1CRC/GSM8594567_P1CRC_Metadata.parquet.gz barcode: string
+tissue: dictionary<values=string, indices=int32, ordered=0>
+X: double
+Y: double
+DeconvolutionClass: string
+DeconvolutionLabel1: string
+DeconvolutionLabel2: string
+Periphery: string
+UnsupervisedL1: string
+UnsupervisedL2: string
+MacrophageSubtype: string
+GobletSubcluster: string
+-- schema metadata --
+r: 'A
+3
+262657
+197888
+5
+UTF-8
+531
+2
+531
+0
+1026
+1
+262153
+5
+names
+16
+0
+254
+' + 1776
+702244
+GSM8594568_P2CRC_filtered_feature_bc_matrix.h5 [b's_008um_00301_00321-1'] [ 18085 545913] (80000,) int32
+GSM8594570_P3NAT_filtered_feature_bc_matrix.h5 [b's_008um_00301_00321-1'] [ 18085 487552] (80000,) int32
+GSM8594567_P1CRC_filtered_feature_bc_matrix.h5 [b's_008um_00301_00321-1'] [ 18085 507684] (80000,) int32
+GSM8594569_P5CRC_filtered_feature_bc_matrix.h5 [b's_008um_00602_00290-1'] [ 18085 541968] (80000,) int32
+GSM8594571_P5NAT_filtered_feature_bc_matrix.h5 [b's_008um_00301_00321-1'] [ 18085 435773] (80000,) int32
+GSM8703566_Tumor26_filtered_feature_bc_matrix.h5 [b'AAACAAGTATCTCCCA-1'] [17943  3415] (80000,) int32
+GSM8703564_Tumor20_filtered_feature_bc_matrix.h5 [b'AAACAATCTACTAGCA-1'] [17943  2473] (80000,) int32
+GSM8703565_Tumor24_filtered_feature_bc_matrix.h5 [b'AAACAAGTATCTCCCA-1'] [17943  3563] (80000,) int32
+GSM8703563_Tumor19_filtered_feature_bc_matrix.h5 [b'AAACAAGTATCTCCCA-1'] [17943  3493] (80000,) int32
+GSM8594561_P2CRC_filtered_feature_bc_matrix.h5 [b'AACAATGTGCTCCGAG-1'] [18085  4269] (80000,) int32
+GSM8594562_P3NAT_filtered_feature_bc_matrix.h5 [b'AACACCATTCGCATAC-1'] [18085  3887] (80000,) int32
+GSM8594563_P5NAT_filtered_feature_bc_matrix.h5 [b'AACAATGGAACCACAT-1'] [18085  2638] (80000,) int32
+{'"overall_event (death from any cause): death"', '"dfs_event (disease free survival; cancer recurrence): recurrence"', '""', '"overall_event (death from any cause): no death"', '"dfs_event (disease free survival; cancer recurrence): no recurrence"'}
+{'"dfs_event (disease free survival; cancer recurrence): NA"', '"dfs_time: 54.2794520547945"', '"overall survival follow-up time: 55.8575342465753"', '"overall survival follow-up time: 41.4246575342466"', '"dfs_time: 2.95890410958904"', '"dfs_event (disease free survival; cancer recurrence): recurrence"', '""', '"overall survival follow-up time: 32.5150684931507"', '"dfs_time: 62.4"', '"dfs_time: 45.4356164383562"', '"overall survival follow-up time: 69.172602739726"', '"overall survival follow-up time: 54.7397260273973"', '"overall survival follow-up time: 54.5095890410959"', '"overall survival follow-up time: 46.9808219178082"', '"overall survival follow-up time: 6.9041095890411"', '"overall survival follow-up time: 36"', '"dfs_time: 57.9616438356164"', '"overall survival follow-up time: 60.0328767123288"', '"overall survival follow-up time: 0.427397260273973"', '"overall survival follow-up time: 76.7671232876712"', '"overall survival follow-up time: 40.7342465753425"', '"overall survival follow-up time: 23.4082191780822"', '"overall survival follow-up time: 7.82465753424658"', '"overall survival follow-up time: 59.7698630136986"', '"overall survival follow-up time: 16.1424657534247"', '"overall survival follow-up time: 70.8493150684932"', '"dfs_time: 41.5890411"', '"overall survival follow-up time: 13.841095890411"', '"dfs_time: 63.945205479452"', '"overall survival follow-up time: 50.1369863013699"', '"overall survival follow-up time: 63.9123287671233"', '"overall survival follow-up time: 46.2904109589041"', '"overall survival follow-up time: 33.1068493150685"', '"dfs_time: 46.0931506849315"', '"overall survival follow-up time: 57.0739726027397"', '"overall survival follow-up time: 64.8657534246575"', '"overall survival follow-up time: 12.6575342465753"', '"overall survival follow-up time: 68.054794520548"', '"dfs_time: 0.493150684931507"', '"dfs_time: 0"', '"overall survival follow-up time: 70.454794520548"', '"dfs_time: 57.2383561643836"', '"overall survival follow-up time: 1.54520547945205"', '"overall survival follow-up time: 74.3013698630137"', '"overall survival follow-up time: 60.558904109589"', '"dfs_time: 34.9479452054794"', '"dfs_time: 5.32602739726027"', '"dfs_time: 1.80821917808219"', '"dfs_time: 29.3917808219178"', '"overall survival follow-up time: 21.6328767123288"', '"overall survival follow-up time: 46.4547945205479"', '"dfs_time: 54.0493150684932"', '"dfs_time: 49.7753424657534"', '"overall survival follow-up time: 17.6547945205479"', '"overall survival follow-up time: 40.6684931506849"', '"dfs_event (disease free survival; cancer recurrence): no recurrence"'}
+Traceback (most recent call last):
+  File "/Volumes/dataset/NicheGate/.cache/inspect.py.tmp", line 13, in <module>
+    f=list(p.glob(g+'/*'+('GPL570' if g=='GSE17538' else '179351' if g=='Chemo*' else '')+'*series*gz'))[0]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cosmos/mambaforge/envs/hcar2/lib/python3.11/pathlib.py", line 952, in glob
+    selector = _make_selector(tuple(pattern_parts), self._flavour)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cosmos/mambaforge/envs/hcar2/lib/python3.11/pathlib.py", line 294, in _make_selector
+    return cls(pat, child_parts, flavour)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cosmos/mambaforge/envs/hcar2/lib/python3.11/pathlib.py", line 335, in __init__
+    _Selector.__init__(self, child_parts, flavour)
+  File "/Users/cosmos/mambaforge/envs/hcar2/lib/python3.11/pathlib.py", line 307, in __init__
+    self.successor = _make_selector(child_parts, flavour)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cosmos/mambaforge/envs/hcar2/lib/python3.11/pathlib.py", line 289, in _make_selector
+    raise ValueError("Invalid pattern: '**' can only be an entire path component")
+ValueError: Invalid pattern: '**' can only be an entire path component

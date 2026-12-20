@@ -1,0 +1,6 @@
+200 text/html; charset=utf-8
+02_data/sources/missoni_parent.xml ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=45)"))
+503 02_data/sources/missoni_parent.xml 0 None 190
+02_data/sources/missoni_parent.xml HTTPError('503 Server Error: Service Temporarily Unavailable for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7288636/fullTextXML')
+503 02_data/sources/missoni_parent.xml 0 None 190
+02_data/sources/missoni_parent.xml HTTPError('503 Server Error: Service Temporarily Unavailable for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7288636/fullTextXML')

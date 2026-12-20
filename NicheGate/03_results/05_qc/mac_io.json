@@ -1,0 +1,19 @@
+{
+  "platform": "macOS-15.5-arm64-arm-64bit",
+  "python": "3.11.15",
+  "workers": 1,
+  "synthetic": true,
+  "pretrained": false,
+  "io_status": "PASS",
+  "gpu_status": "NOT_RUN",
+  "packages": {
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "openslide-python": "1.4.2",
+    "openslide-bin": "4.0.1.2",
+    "pylibCZIrw": "7.0.0",
+    "tifffile": "2024.9.20",
+    "zarr": "2.18.7",
+    "imagecodecs": "2024.12.30"
+  }
+}

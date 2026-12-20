@@ -1,0 +1,5 @@
+2026-12-20 21:50:15 CST
+Mac host, read-only status via existing route only
+Local Tailscale: Stopped
+ssh: connect to host 100.86.71.6 port 2222: Operation timed out
+SSH exit code 255

@@ -1,0 +1,40 @@
+CRC12 282 282
+CRC25 45 327
+CRC30 173 500
+CRC33_01 162 662
+Orion 4 662
+/Volumes/dataset/NicheGate/.deps/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+                             0         1         2
+platform                 CODEX       IMC     Orion
+patients                    35        52         4
+regions                    140       163         4
+cells                   251028    882369   2396547
+eligible                    33        52         4
+nests                      152       914       662
+paired_FE_patients          26        51         4
+paired_slides               41       133         4
+paired_nests               116       892       662
+informative_patients        24        51         4
+paired_delta         -0.577397 -0.306876  -1.12362
+paired_p               0.12084  0.102894     0.875
+zero_counts           0.198276  0.078475  0.326284
+beta                 -0.054559 -0.066212 -0.117483
+lo                   -0.229104   -0.1028 -0.333471
+hi                    0.119986 -0.029623  0.098505
+p                     0.525589  0.000656  0.181875
+unadjusted_beta      -0.088226 -0.064611 -0.069888
+MST_beta             -0.107173 -0.276443  0.026414
+MST_p                 0.740941  0.006135  0.814157
+perm_median          -0.001193 -0.046699 -0.110143
+perm_p                    0.26      0.13       0.2
+count_patients              15        51         4
+count_nests                 63       787       446
+count_slope          -0.157805 -0.019989 -0.025102
+count_lo             -0.483553 -0.071536 -0.117107
+count_hi              0.167943  0.031558  0.066903
+count_p                0.31641  0.439717  0.449125
+pt_rho               -0.040775  0.015538      -0.4
+pt_p                  0.821747   0.91294       0.6
+q                     0.525589  0.001969  0.272813
+supported                False     False     False

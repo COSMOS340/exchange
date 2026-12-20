@@ -1,0 +1,6 @@
+IMvigor210 348 features ['FAP', 'POSTN', 'ACTA2', 'COL1A1', 'SPP1', 'C1QC', 'DAB2', 'CD163', 'CD8A', 'CD8B']
+/Volumes/dataset/NicheGate/01_scripts/keys.py:11: DtypeWarning: Columns (2,3,7,9,10) have mixed types. Specify dtype option on import or set low_memory=False.
+  def table(p,**kw):return pd.read_csv(p,sep='\t',**kw)
+GSE179351_Post-xRT 6 features ['FAP', 'POSTN', 'ACTA2', 'COL1A1', 'SPP1', 'C1QC', 'DAB2', 'CD163', 'CD8A', 'CD8B']
+GSE179351_Pre-Tx 12 features ['FAP', 'POSTN', 'ACTA2', 'COL1A1', 'SPP1', 'C1QC', 'DAB2', 'CD163', 'CD8A', 'CD8B']
+GSE179351_Pre-xRT 12 features ['FAP', 'POSTN', 'ACTA2', 'COL1A1', 'SPP1', 'C1QC', 'DAB2', 'CD163', 'CD8A', 'CD8B']

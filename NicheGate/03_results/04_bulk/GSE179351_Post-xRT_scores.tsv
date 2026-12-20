@@ -1,0 +1,7 @@
+id	title	source	tissue	cancer type	time point	sequencning run	matrix_match	patient	BOR	geo_crc	S9_crc	S10_pdac	response	CAF	TAM	CD8	Epi	MST	cohort
+X12.Post.xRT	12-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	12	PD	True	True	False	0	0.2064830234	-0.798861617	-0.06742099818	0.7110208677	-0.6131120648	GSE179351_Post-xRT
+X18.Post.xRT	18-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	18	PD	True	True	False	0	0.2404212321	0.8077549381	1.158809006	0.5939466451	1.084862726	GSE179351_Post-xRT
+X4.Post.xRT	4-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	4	PR	True	True	False	1	0.7587729568	-0.759798013	-0.7849361957	-1.784341315	-0.00106093352	GSE179351_Post-xRT
+X30.Post.xRT	30-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	30	PD	True	True	False	0	-1.327303762	-0.2424799012	1.263420579	0.2356035185	-1.624726675	GSE179351_Post-xRT
+X68.Post.xRT	68-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS88-RNA	True	68	PD	True	True	False	0	-0.3262049654	0.6266913341	-0.7849361957	-0.3790596129	0.3110035034	GSE179351_Post-xRT
+X74.Post.xRT	74-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS88-RNA	True	74	PD	True	True	False	0	0.4478315147	0.366693259	-0.7849361957	0.6228298962	0.8430334439	GSE179351_Post-xRT

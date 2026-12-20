@@ -1,0 +1,55 @@
+sample	title	source	tissue	cancer type	time point	sequencning run	matrix_match	patient	BOR	geo_crc	S9_crc	S10_pdac	response
+X4.Pre.Tx	4-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	4	PR	True	True	False	1
+X3.Pre.Tx	3-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	3		False	False	True	
+X11.Pre.Tx	11-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	11	PD	True	True	False	0
+X12.Pre.Tx	12-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	12	PD	True	True	False	0
+X4.Pre.xRT	4-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	4	PR	True	True	False	1
+X3.Pre.xRT	3-Pre-xRT	metastatic tumor	metastatic tumor	PDAC	Pre-xRT	NS82-RNA	True	3		False	False	True	
+X17.Pre.Tx	17-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	17		False	False	True	
+X18.Pre.Tx	18-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	18	PD	True	True	False	0
+X12.Pre.xRT	12-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	12	PD	True	True	False	0
+X3.Post.xRT	3-Post-xRT	metastatic tumor	metastatic tumor	PDAC	Post-xRT	NS82-RNA	True	3		False	False	True	
+X18.Pre.xRT	18-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	18	PD	True	True	False	0
+X25.Pre.Tx	25-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	25	PD	True	True	False	0
+X20.Pre.xRT	20-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	False	20		True	False	False	
+X27.Pre.Tx	27-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	27	PD	True	True	False	0
+X12.Post.xRT	12-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	12	PD	True	True	False	0
+X25.Pre.xRT	25-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	25	PD	True	True	False	0
+X7.Pre.xRT	7-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	7	SD	True	True	False	0
+X30.Pre.Tx	30-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	30	PD	True	True	False	0
+X18.Post.xRT	18-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	18	PD	True	True	False	0
+X27.Pre.xRT	27-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	27	PD	True	True	False	0
+X33.Pre.Tx	33-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	33		False	False	True	
+X4.Post.xRT	4-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	4	PR	True	True	False	1
+X30.Pre.xRT	30-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	30	PD	True	True	False	0
+X34.Pre.Tx	34-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	34		False	False	True	
+X33.Pre.xRT	33-Pre-xRT	metastatic tumor	metastatic tumor	PDAC	Pre-xRT	NS82-RNA	True	33		False	False	True	
+X30.Post.xRT	30-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS82-RNA	True	30	PD	True	True	False	0
+X33.Post.xRT	33-Post-xRT	metastatic tumor	metastatic tumor	PDAC	Post-xRT	NS82-RNA	True	33		False	False	True	
+X36.Pre.xRT	36-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS82-RNA	True	36	PD	True	True	False	0
+X41.Pre.Tx	41-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	41		False	False	True	
+X44.Pre.Tx	44-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	44		False	False	True	
+X44.Pre.xRT	44-Pre-xRT	metastatic tumor	metastatic tumor	PDAC	Pre-xRT	NS82-RNA	True	44		False	False	True	
+X41.Post.xRT	41-Post-xRT	metastatic tumor	metastatic tumor	PDAC	Post-xRT	NS82-RNA	True	41		False	False	True	
+X51.Pre.xRT	51-Pre-xRT	metastatic tumor	metastatic tumor	PDAC	Pre-xRT	NS82-RNA	True	51		False	False	False	
+X52.Pre.Tx	52-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	52		True	False	True	
+X54.Pre.Tx	54-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	54		False	False	False	
+X50.Pre.Tx	50-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	50		False	False	True	
+X52.Pre.xRT	52-Pre-xRT	metastatic tumor	metastatic tumor	PDAC	Pre-xRT	NS82-RNA	True	52		False	False	True	
+X56.Pre.Tx	56-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	56		False	False	True	
+X50.Post.xRT	50-Post-xRT	metastatic tumor	metastatic tumor	PDAC	Post-xRT	NS82-RNA	True	50		False	False	True	
+X63.Pre.Tx	63-Pre-Tx	metastatic tumor	metastatic tumor	PDAC	Pre-Tx	NS82-RNA	True	63		False	False	True	
+X56.Pre.xRT	56-Pre-xRT	metastatic tumor	metastatic tumor	PDAC	Pre-xRT	NS82-RNA	True	56		False	False	True	
+X52.Post.xRT	52-Post-xRT	metastatic tumor	metastatic tumor	PDAC	Post-xRT	NS82-RNA	True	52		False	False	True	
+X36.Pre.Tx	36-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS82-RNA	True	36	PD	True	True	False	0
+X63.Pre.xRT	63-Pre-xRT	metastatic tumor	metastatic tumor	PDAC	Pre-xRT	NS88-RNA	True	63		False	False	True	
+X68.Pre.Tx	68-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS88-RNA	True	68	PD	True	True	False	0
+X68.Pre.xRT	68-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	68	PD	True	True	False	0
+X68.Post.xRT	68-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS88-RNA	True	68	PD	True	True	False	0
+X71.Pre.Tx	71-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS88-RNA	True	71	PD	True	True	False	0
+X73.Pre.Tx	73-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS88-RNA	True	73	PD	True	True	False	0
+X71.Pre.xRT	71-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	71	PD	True	True	False	0
+X74.Pre.Tx	74-Pre-Tx	metastatic tumor	metastatic tumor	MSS CRC	Pre-Tx	NS88-RNA	True	74	PD	True	True	False	0
+X73.Pre.xRT	73-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	73	PD	True	True	False	0
+X74.Pre.xRT	74-Pre-xRT	metastatic tumor	metastatic tumor	MSS CRC	Pre-xRT	NS88-RNA	True	74	PD	True	True	False	0
+X74.Post.xRT	74-Post-xRT	metastatic tumor	metastatic tumor	MSS CRC	Post-xRT	NS88-RNA	True	74	PD	True	True	False	0

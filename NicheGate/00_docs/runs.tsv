@@ -1,0 +1,109 @@
+2026-12-20T20:06:03.810974	1	172965888	Rscript --vanilla 01_scripts/prepare.R
+2026-12-20T20:06:25.138333	0	175964160	Rscript --vanilla 01_scripts/prepare.R
+2026-12-20T20:07:09.063238	0	169476096	Rscript --vanilla 01_scripts/prepare.R
+2026-12-20T20:11:58.726188	-15	5129142272	python -u 01_scripts/02_scrna.py 178341
+2026-12-20T20:12:01.585350	1	222904320	python -u 01_scripts/01_spatial_niche_gate1.py CODEX
+2026-12-20T20:12:42.731465	0	207994880	python -u 01_scripts/02_scrna.py 132465
+2026-12-20T20:12:44.375583	1	519110656	python -u 01_scripts/01_spatial_niche_gate1.py IMC
+2026-12-20T20:13:29.280538	0	1586528256	python -u 01_scripts/02_scrna.py 178341
+2026-12-20T20:13:31.745669	0	241500160	python -u 01_scripts/01_spatial_niche_gate1.py CODEX
+2026-12-20T20:13:43.166087	0	336035840	python -u 01_scripts/02_scrna.py 225857
+2026-12-20T20:13:48.879680	0	1008549888	python -u 01_scripts/01_spatial_niche_gate1.py Orion
+2026-12-20T20:13:52.554625	0	675168256	python -u 01_scripts/01_spatial_niche_gate1.py IMC
+2026-12-20T20:14:26.036349	0	1453064192	python -u 01_scripts/02_scrna.py 205506
+2026-12-20T20:14:28.496934	0	262373376	python -u 01_scripts/01_spatial_niche_gate1.py CODEX
+2026-12-20T20:14:30.549890	0	182239232	python -u 01_scripts/00_registry.py
+2026-12-20T20:14:32.995705	0	253493248	python -u 01_scripts/02_scrna.py signal
+2026-12-20T20:14:36.674463	0	379699200	python -u 01_scripts/01_spatial_niche_gate1.py Orion
+2026-12-20T20:14:51.213177	0	306364416	python 01_scripts/orion_qc.py
+2026-12-20T20:15:53.434653	0	963182592	python -u 01_scripts/01_spatial_niche_gate1.py Orion
+2026-12-20T20:15:54.710079	0	180355072	python -u 01_scripts/01b_gate_stats.py CODEX IMC Orion
+2026-12-20T20:15:55.551826	0	166117376	Rscript --vanilla 01_scripts/01c_followup.R
+2026-12-20T20:17:49.700277	1	89178112	python .cache/inspect.py.tmp
+2026-12-20T20:18:04.879957	1	102449152	python .cache/inspect.py.tmp
+2026-12-20T20:18:15.882282	0	96911360	python -
+2026-12-20T20:19:44.923100	0	2125987840	python -u 01_scripts/03_visium.py
+2026-12-20T20:20:41.644920	0	205537280	python -u 01_scripts/04_bulk.py cptac
+2026-12-20T20:20:42.918194	1	208175104	python -u 01_scripts/04_bulk.py cb
+2026-12-20T20:20:44.599476	1	149471232	python -u 01_scripts/04_bulk.py geo
+2026-12-20T20:21:04.218359	0	155271168	python -u 01_scripts/04_bulk.py tcga
+2026-12-20T20:21:15.269694	0	173490176	python -u 01_scripts/04_bulk.py cb
+2026-12-20T20:21:18.552718	0	159956992	python -u 01_scripts/04_bulk.py geo
+2026-12-20T20:21:54.477958	0	2584887296	python -u 01_scripts/03_visium.py
+2026-12-20T20:22:00.859445	1	153878528	Rscript --vanilla 01_scripts/04b_survival.R
+2026-12-20T20:22:36.328601	0	223674368	Rscript --vanilla 01_scripts/04b_survival.R
+2026-12-20T20:23:53.457403	0	130301952	python 01_scripts/05_export.py
+2026-12-20T20:25:20.518981	0	850165760	python -u 01_scripts/01_spatial_niche_gate1.py Orion
+2026-12-20T20:25:22.181940	0	220250112	python -u 01_scripts/01b_gate_stats.py CODEX IMC Orion
+2026-12-20T20:25:23.049675	0	187383808	Rscript --vanilla 01_scripts/01c_followup.R
+2026-12-20T20:28:40.747358	0	526450688	python -m pytest -q 05_gpu_pipeline/tests --disable-warnings
+2026-12-20T20:30:09.799189	0	662257664	python -u 01_scripts/01_spatial_niche_gate1.py Strip
+2026-12-20T20:30:11.077840	0	163315712	python 01_scripts/01b_gate_stats.py Strip
+2026-12-20T20:31:03.499942	0	909770752	python 01_scripts/06_qc.py mif
+2026-12-20T20:31:04.375307	0	179683328	Rscript --vanilla 01_scripts/06b_center.R
+2026-12-20T20:34:51.572016	0	149356544	python -
+2026-12-20T20:35:18.332862	0	179060736	python 01_scripts/00_registry.py
+2026-12-20T20:35:19.195220	0	127057920	python 01_scripts/05_export.py
+2026-12-20T20:35:20.049879	0	205438976	Rscript --vanilla 01_scripts/01c_followup.R
+2026-12-20T20:35:20.914351	0	127565824	python 01_scripts/06_qc.py
+2026-12-20T20:35:35.216955	0	938573824	python -u 01_scripts/01_spatial_niche_gate1.py Strip
+2026-12-20T20:35:36.490004	0	159825920	python 01_scripts/01b_gate_stats.py Strip
+2026-12-20T20:35:47.530888	0	1154990080	python -u 01_scripts/01_spatial_niche_gate1.py CODEX IMC Orion
+2026-12-20T20:35:49.218356	0	211206144	python 01_scripts/01b_gate_stats.py CODEX IMC Orion
+2026-12-20T20:35:50.084415	0	191905792	Rscript --vanilla 01_scripts/01c_followup.R
+2026-12-20T20:36:12.186572	0	1122238464	python -u 01_scripts/01_spatial_niche_gate1.py CODEX:20:40 IMC:20:40 Orion:20:40 CODEX:40:75 IMC:40:75 Orion:40:75
+2026-12-20T20:36:13.873392	0	209747968	python 01_scripts/01b_gate_stats.py CODEX_20_40 IMC_20_40 Orion_20_40 CODEX_40_75 IMC_40_75 Orion_40_75
+2026-12-20T20:36:25.927240	0	2211840	python -
+2026-12-20T20:36:38.786274	0	2179072	python -
+2026-12-20T20:37:34.137637	0	204668928	python 01_scripts/07_robustness.py
+2026-12-20T20:37:35.006200	0	178585600	Rscript --vanilla 01_scripts/07b_author.R
+2026-12-20T20:37:51.114313	0	104513536	python -m pip install --no-deps --disable-pip-version-check -q --target .deps ruff==0.13.2
+2026-12-20T20:38:22.579093	0	95502336	python -m pip install --no-deps --disable-pip-version-check -q --target .cache/format ruff==0.13.2
+2026-12-20T20:38:25.508700	0	39944192	python -
+2026-12-20T20:39:36.204144	0	3653632	python 05_gpu_pipeline/run_pipeline.py audit
+2026-12-20T20:39:36.662748	0	2883584	python 05_gpu_pipeline/run_pipeline.py prepare
+2026-12-20T20:40:17.170749	0	561233920	python -m pytest -q 05_gpu_pipeline/tests
+2026-12-20T20:40:29.558612	0	2260992	python -
+2026-12-20T20:41:35.508709	0	451739648	python -c import importlib; x=importlib.import_module("08_figures");x.first();x.second()
+2026-12-20T20:42:26.311970	0	435847168	python 01_scripts/08_figures.py
+2026-12-20T20:43:24.969553	0	179798016	python -u 01_scripts/00_registry.py
+2026-12-20T20:43:25.820735	0	177078272	Rscript --vanilla 01_scripts/prepare.R
+2026-12-20T20:43:50.347249	0	938164224	python -u 01_scripts/01_spatial_niche_gate1.py CODEX IMC Orion Strip
+2026-12-20T20:43:52.014975	0	202129408	python -u 01_scripts/01b_gate_stats.py CODEX IMC Orion
+2026-12-20T20:43:53.288274	0	183861248	python -u 01_scripts/01b_gate_stats.py Strip
+2026-12-20T20:43:54.162534	0	183828480	Rscript --vanilla 01_scripts/01c_followup.R
+2026-12-20T20:44:15.008251	0	1183301632	python -u 01_scripts/01_spatial_niche_gate1.py CODEX:20:40 IMC:20:40 Orion:20:40 CODEX:40:75 IMC:40:75 Orion:40:75
+2026-12-20T20:44:16.664918	0	213745664	python -u 01_scripts/01b_gate_stats.py CODEX_20_40 IMC_20_40 Orion_20_40 CODEX_40_75 IMC_40_75 Orion_40_75
+2026-12-20T20:46:31.227013	0	1683390464	python -u 01_scripts/02_scrna.py 178341 132465 225857 205506 signal
+2026-12-20T20:47:07.563456	0	2778480640	python -u 01_scripts/03_visium.py
+2026-12-20T20:47:30.010216	0	242630656	python -u 01_scripts/04_bulk.py tcga geo cptac cb
+2026-12-20T20:47:30.863893	0	158793728	Rscript --vanilla 01_scripts/04b_survival.R
+2026-12-20T20:47:32.137010	0	154009600	python -u 01_scripts/05_export.py
+2026-12-20T20:47:44.017205	0	1019133952	python -u 01_scripts/06_qc.py mif
+2026-12-20T20:47:44.480977	0	1048576	Rscript --vanilla 01_scripts/06b_center.R
+2026-12-20T20:47:45.722126	0	169230336	python -u 01_scripts/07_robustness.py
+2026-12-20T20:47:46.150774	0	1048576	Rscript --vanilla 01_scripts/07b_author.R
+2026-12-20T20:47:47.393568	0	153042944	python -u 01_scripts/07c_states.py
+2026-12-20T20:47:50.294713	0	427655168	python -u 01_scripts/08_figures.py
+2026-12-20T20:47:58.069126	0	520388608	python -m pytest -q 05_gpu_pipeline/tests
+2026-12-20T20:47:58.525398	0	2211840	python 05_gpu_pipeline/run_pipeline.py audit
+2026-12-20T20:47:59.796995	0	200540160	python -u 01_scripts/09_validate.py
+2026-12-20T20:48:35.271735	0	3686400	python -
+2026-12-20T20:50:02.036498	0	241090560	python -u 01_scripts/07d_crosscheck.py
+2026-12-20T20:51:11.186777	0	1626718208	python 01_scripts/07e_candidate.py
+2026-12-20T20:51:48.865270	0	35962880	python -
+2026-12-20T20:52:17.384679	0	430882816	python 01_scripts/08_figures.py
+2026-12-20T20:52:18.627647	0	216662016	python 01_scripts/09_validate.py
+2026-12-20T20:53:05.948643	0	180502528	python -u 01_scripts/00_registry.py
+2026-12-20T20:53:06.814164	0	183844864	Rscript --vanilla 01_scripts/prepare.R
+2026-12-20T20:53:31.731883	0	1125564416	python -u 01_scripts/01_spatial_niche_gate1.py CODEX IMC Orion Strip
+2026-12-20T20:53:33.420619	0	202293248	python -u 01_scripts/01b_gate_stats.py CODEX IMC Orion
+2026-12-20T20:53:34.694676	0	185303040	python -u 01_scripts/01b_gate_stats.py Strip
+2026-12-20T20:53:35.561444	0	164249600	Rscript --vanilla 01_scripts/01c_followup.R
+2026-12-20T20:53:56.821128	0	1149894656	python -u 01_scripts/01_spatial_niche_gate1.py CODEX:20:40 IMC:20:40 Orion:20:40 CODEX:40:75 IMC:40:75 Orion:40:75
+2026-12-20T20:53:58.507437	0	205438976	python -u 01_scripts/01b_gate_stats.py CODEX_20_40 IMC_20_40 Orion_20_40 CODEX_40_75 IMC_40_75 Orion_40_75
+2026-12-20T20:56:13.815019	0	1549500416	python -u 01_scripts/02_scrna.py 178341 132465 225857 205506 signal
+2026-12-20T21:43:22.961593	0	258670592	python 05_gpu_pipeline/smoke_gpu.py --io-only --num-workers 1 --output 03_results/05_qc/mac_io.json
+2026-12-20T21:44:23.175639	0	609271808	python -m pytest -q 05_gpu_pipeline/tests/test_pipeline.py
+2026-12-20T21:49:40.904216	0	263536640	python 01_scripts/09_validate.py
+2026-12-20T21:49:49.886743	0	573849600	python -m pytest -q 05_gpu_pipeline/tests/test_pipeline.py

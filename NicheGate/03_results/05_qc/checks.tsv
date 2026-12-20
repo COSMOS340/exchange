@@ -1,0 +1,137 @@
+test	result
+Frozen protocol digest	PASS
+S-BIAD1407 all counts	PASS
+S-BIAD1407 reported_pair counts	PASS
+S-BIAD1407 observed_pair counts	PASS
+S-BIAD1407 PFS_locked counts	PASS
+MISSONI manifest alignment and PFS lock	PASS
+MISSONI unique candidate response counts	PASS
+MISSONI clinical flow all	PASS
+MISSONI clinical flow reported_pair	PASS
+MISSONI clinical flow observed_pair	PASS
+MISSONI clinical flow primary_candidate	PASS
+MISSONI clinical flow os_observed	PASS
+MISSONI clinical flow PFS_locked	PASS
+MISSONI slide to patient and release	PASS
+BRAF manifest alignment and PFS lock	PASS
+BRAF clinical flow all	PASS
+BRAF clinical flow reported_pair	PASS
+BRAF clinical flow observed_pair	PASS
+BRAF clinical flow primary_candidate	PASS
+BRAF clinical flow os_observed	PASS
+BRAF clinical flow PFS_locked	PASS
+BRAF slide to patient and release	PASS
+VALENTINO manifest alignment and PFS lock	PASS
+VALENTINO clinical flow all	PASS
+VALENTINO clinical flow reported_pair	PASS
+VALENTINO clinical flow observed_pair	PASS
+VALENTINO clinical flow primary_candidate	PASS
+VALENTINO clinical flow os_observed	PASS
+VALENTINO clinical flow PFS_locked	PASS
+VALENTINO slide to patient and release	PASS
+TCGA WSI manifest and fold counts	PASS
+TCGA patients and sources do not cross folds	PASS
+CPTAC files and paired IDs with clinical release held	PASS
+PathDB unique inventory and identity-only linkage	PASS
+Orion S3 manifest HE	PASS
+Orion S3 manifest cells	PASS
+MISSONI portable file manifest	PASS
+BRAF portable file manifest	PASS
+VALENTINO portable file manifest	PASS
+CPTAC portable file manifest	PASS
+TCGA portable file manifest	PASS
+Orion portable file manifest	PASS
+Orion_cells portable file manifest	PASS
+Gate 1 family and verdict	PASS
+CODEX raw, eligible, paired, informative and permutation denominators	PASS
+CODEX structural bounds and exclusions	PASS
+CODEX empirical null and area correction	PASS
+IMC raw, eligible, paired, informative and permutation denominators	PASS
+IMC structural bounds and exclusions	PASS
+IMC empirical null and area correction	PASS
+Orion raw, eligible, paired, informative and permutation denominators	PASS
+Orion structural bounds and exclusions	PASS
+Orion empirical null and area correction	PASS
+Strip raw, eligible, paired, informative and permutation denominators	PASS
+Strip structural bounds and exclusions	PASS
+Strip empirical null and area correction	PASS
+CODEX_20_40 raw, eligible, paired, informative and permutation denominators	PASS
+CODEX_20_40 structural bounds and exclusions	PASS
+CODEX_20_40 empirical null and area correction	PASS
+IMC_20_40 raw, eligible, paired, informative and permutation denominators	PASS
+IMC_20_40 structural bounds and exclusions	PASS
+IMC_20_40 empirical null and area correction	PASS
+Orion_20_40 raw, eligible, paired, informative and permutation denominators	PASS
+Orion_20_40 structural bounds and exclusions	PASS
+Orion_20_40 empirical null and area correction	PASS
+CODEX_40_75 raw, eligible, paired, informative and permutation denominators	PASS
+CODEX_40_75 structural bounds and exclusions	PASS
+CODEX_40_75 empirical null and area correction	PASS
+IMC_40_75 raw, eligible, paired, informative and permutation denominators	PASS
+IMC_40_75 structural bounds and exclusions	PASS
+IMC_40_75 empirical null and area correction	PASS
+Orion_40_75 raw, eligible, paired, informative and permutation denominators	PASS
+Orion_40_75 structural bounds and exclusions	PASS
+Orion_40_75 empirical null and area correction	PASS
+Author-level abundance, distinct from coordinate analysis	PASS
+GSE132465 unique lineage strata	PASS
+GSE178341 unique lineage strata	PASS
+GSE205506 unique lineage strata	PASS
+GSE225857 unique lineage strata	PASS
+PD-1 timepoints and subject identities	PASS
+Spatial partitions sum to the 12 accepted libraries	PASS
+Eight tumour gradients	PASS
+GSM8594561_P2CRC matched gradient and ratios	PASS
+GSM8594567_P1CRC saved map, partition, CD8 and neighbourhood	PASS
+GSM8594567_P1CRC matched gradient and ratios	PASS
+GSM8594568_P2CRC saved map, partition, CD8 and neighbourhood	PASS
+GSM8594568_P2CRC matched gradient and ratios	PASS
+GSM8594569_P5CRC saved map, partition, CD8 and neighbourhood	PASS
+GSM8594569_P5CRC matched gradient and ratios	PASS
+GSM8703563_Tumor19 matched gradient and ratios	PASS
+GSM8703564_Tumor20 matched gradient and ratios	PASS
+GSM8703565_Tumor24 matched gradient and ratios	PASS
+GSM8703566_Tumor26 matched gradient and ratios	PASS
+HD sender and receptor neighbourhood denominators	PASS
+Visium sections and library QC	PASS
+Paired proteogenomics and nested GEO cohort	PASS
+Three independent CRC OS tests	PASS
+CRC primary OS family and BH	PASS
+CPTAC_protein OS crude patients and events	PASS
+CPTAC_protein OS clinical patients and events	PASS
+CPTAC_protein DFS crude patients and events	PASS
+CPTAC_protein DFS clinical patients and events	PASS
+CPTAC_RNA OS crude patients and events	PASS
+CPTAC_RNA OS clinical patients and events	PASS
+CPTAC_RNA DFS crude patients and events	PASS
+CPTAC_RNA DFS clinical patients and events	PASS
+GSE17536 OS crude patients and events	PASS
+GSE17536 OS clinical patients and events	PASS
+GSE17536 DFS crude patients and events	PASS
+GSE17536 DFS clinical patients and events	PASS
+GSE17538 OS crude patients and events	PASS
+GSE17538 OS clinical patients and events	PASS
+GSE17538 DFS crude patients and events	PASS
+GSE17538 DFS clinical patients and events	PASS
+GSE39582 OS crude patients and events	PASS
+GSE39582 OS clinical patients and events	PASS
+GSE39582 RFS crude patients and events	PASS
+GSE39582 RFS clinical patients and events	PASS
+TCGA OS crude patients and events	PASS
+TCGA OS clinical patients and events	PASS
+Independent follow-up across all 253 hits	PASS
+GSM8594567_P1CRC in50 candidate bins and cell types	PASS
+GSM8594567_P1CRC out50 candidate bins and cell types	PASS
+GSM8594567_P1CRC out150 candidate bins and cell types	PASS
+GSM8594568_P2CRC in50 candidate bins and cell types	PASS
+GSM8594568_P2CRC out50 candidate bins and cell types	PASS
+GSM8594568_P2CRC out150 candidate bins and cell types	PASS
+GSM8594569_P5CRC in50 candidate bins and cell types	PASS
+GSM8594569_P5CRC out50 candidate bins and cell types	PASS
+GSM8594569_P5CRC out150 candidate bins and cell types	PASS
+HD candidate strata and distinct denominators	PASS
+Marker co-detection denominators	PASS
+01_Gate1 PNG size, DPI and PDF	PASS
+02_RNA_spatial PNG size, DPI and PDF	PASS
+03_Bulk_CPTAC PNG size, DPI and PDF	PASS
+04_Clinical_audit PNG size, DPI and PDF	PASS

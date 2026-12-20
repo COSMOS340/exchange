@@ -1,0 +1,3 @@
+target	python	packages	torch	torchvision	resolver	status	runtime_test	requirements_sha256
+x86_64-pc-windows-msvc	3.11	65	2.8.0+cu128	0.23.0+cu128	uv 0.14.0 --only-binary :all:	RESOLVED	NOT_RUN	c3a5eba154312da2c03110794b6739cfb333a074098956255722a96ed56dd85b
+x86_64-pc-windows-msvc	3.12	66	2.8.0+cu128	0.23.0+cu128	uv 0.14.0 --only-binary :all:	RESOLVED	NOT_RUN	c3a5eba154312da2c03110794b6739cfb333a074098956255722a96ed56dd85b

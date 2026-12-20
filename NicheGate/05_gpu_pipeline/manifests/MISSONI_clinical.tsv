@@ -1,0 +1,91 @@
+cohort	patient	time	progression_only	event	OS	death	primary_candidate	unit_likely	clinical_release
+MISSONI	001_AAG_PD	17.1	0		17.1	0	True	months	0
+MISSONI	003_AL_TO	26.3	0		26.3	0	True	months	0
+MISSONI	004_AA_TO	35.3	0		35.3	0	True	months	0
+MISSONI	006_AF_PD	2.1	1		2.1	1	True	months	0
+MISSONI	010_BR_PD					0	False	months	0
+MISSONI	011_BP_PD	16.6	0		16.6	0	True	months	0
+MISSONI	012_BA_PD					1	False	months	0
+MISSONI	016_BM_PD	33	0		33	0	True	months	0
+MISSONI	018_BA_PD	33	0		33	0	True	months	0
+MISSONI	019_BAR_PD	1.4	1		4.5	1	True	months	0
+MISSONI	021_BS_PD					1	False	months	0
+MISSONI	022_BP_TO	14.5	0		14.5	0	True	months	0
+MISSONI	024_BG_TO	17.8	0		17.8	0	True	months	0
+MISSONI	027_BR_PD					1	False	months	0
+MISSONI	032_FF_TO	3.2	1		7.7	1	True	months	0
+MISSONI	035_CM_PD	16.9	0		16.9	0	True	months	0
+MISSONI	036_CB_TO	27.8	1		29.9	0	True	months	0
+MISSONI	037_CE_PD	42.4	0		42.4	0	True	months	0
+MISSONI	038_CM_PD	12.4	1		17.7	1	True	months	0
+MISSONI	039_CMA_TO					0	False	months	0
+MISSONI	041_CE_TO	4.4	1		5.9	1	True	months	0
+MISSONI	044_CD_PD					1	False	months	0
+MISSONI	045_CML_PD	30.4	0		30.4	0	True	months	0
+MISSONI	046_CP_PD					1	False	months	0
+MISSONI	047_CA_PD	4.4	1		16	1	True	months	0
+MISSONI	051_CG_PD	15.9	0		15.9	0	True	months	0
+MISSONI	058_DNP_PD	16.6	0		16.6	0	True	months	0
+MISSONI	060_DSA_PD	20.3	0		20.3	0	True	months	0
+MISSONI	061_DC_TO					0	False	months	0
+MISSONI	063_DSF_PD					1	False	months	0
+MISSONI	065_DM_PD	1.3	1		15.8	0	True	months	0
+MISSONI	066_DR_PD	14.8	0		14.8	0	True	months	0
+MISSONI	068_DG_PD	1.2	1		2.5	1	False	months	0
+MISSONI	070_DO_TO	7.4	0		17.3	0	False	months	0
+MISSONI	078_FD_TO	0.7	0		0.7	0	True	months	0
+MISSONI	081_GA_PD					0	False	months	0
+MISSONI	082_GRT_TO					1	False	months	0
+MISSONI	085_GF_PD	17.6	0		17.6	0	True	months	0
+MISSONI	088_GG_PD	3.5	1		3.5	1	True	months	0
+MISSONI	090_GS_PD	15.9	0		15.9	0	True	months	0
+MISSONI	093_LM_PD	20.7	0		20.9	0	False	months	0
+MISSONI	096_LA_PD	29.9	0		29.9	0	False	months	0
+MISSONI	101_MMB_PD					1	False	months	0
+MISSONI	102_MV_MO	17.5	0		17.5	0	False	months	0
+MISSONI	103_MG_PD	17.6	0		17.6	0	True	months	0
+MISSONI	106_MM_TO	33.4	0		33.4	0	True	months	0
+MISSONI	108_MC_PD	6.3	1		38.7	0	True	months	0
+MISSONI	110_MP_TO	5.3	1		15.2	1	True	months	0
+MISSONI	116_PC_PD					0	False	months	0
+MISSONI	117_PM_PD	20.7	0		20.7	0	True	months	0
+MISSONI	118_PV_PD					1	False	months	0
+MISSONI	119_PA_PD	22.4	0		22.4	0	True	months	0
+MISSONI	120_PV_PD	14.5	0		14.5	0	True	months	0
+MISSONI	121_PMP_PD	17.1	0		17.1	0	True	months	0
+MISSONI	123_PR_PD	35.5	0		35.5	0	True	months	0
+MISSONI	125_PM_PD					0	False	months	0
+MISSONI	126_PD_TO					0	False	months	0
+MISSONI	127_PM_PD	22.6	0		22.6	0	True	months	0
+MISSONI	130_RR_TO	16	0		16	0	True	months	0
+MISSONI	131_RA_TO					1	False	months	0
+MISSONI	132_RA_TO	23.6	1		23.6	1	True	months	0
+MISSONI	134_RG_TO	32.7	0		32.7	0	True	months	0
+MISSONI	136_RF_PD	18.8	0		18.8	0	True	months	0
+MISSONI	138_RE_TO					0	False	months	0
+MISSONI	139_RA_TO	30.9	0		30.9	0	True	months	0
+MISSONI	140_SG_PD					1	False	months	0
+MISSONI	142_SD_PD					1	False	months	0
+MISSONI	143_SE_PD	21.9	0		21.9	0	True	months	0
+MISSONI	149_SA_PD	1.4	1		2.2	1	False	months	0
+MISSONI	150_SR_TO	50.9	0		50.9	0	True	months	0
+MISSONI	154_SG_PD	3	1		4.7	1	False	months	0
+MISSONI	155_SL_PD	35.7	0		35.7	0	True	months	0
+MISSONI	157_TR_PD	34.1	0		34.1	0	False	months	0
+MISSONI	158_TG_PD					1	False	months	0
+MISSONI	161_TL_TO					0	False	months	0
+MISSONI	163_VG_PD	34.1	0		34.1	0	True	months	0
+MISSONI	165_VM_TO	3	0		3	0	False	months	0
+MISSONI	169_VF_PD						False	months	0
+MISSONI	172_VV_TO	1.2	1		2.6	1	True	months	0
+MISSONI	175_ZA_PD	1.4	1		21.6	0	True	months	0
+MISSONI	182_FA_PD					0	False	months	0
+MISSONI	183_NC_PD	0.4	0		4.9	0	True	months	0
+MISSONI	187_CG_PD					0	False	months	0
+MISSONI	189_RS_PD		0			0	False	months	0
+MISSONI	190_FA_PD	12.9	0		12.9	1	True	months	0
+MISSONI	191_PS_PD					1	False	months	0
+MISSONI	192_BM_PD						False	months	0
+MISSONI	196_TG_PD						False	months	0
+MISSONI	204_CAF_PD						False	months	0
+MISSONI	205_ALM_PD						False	months	0

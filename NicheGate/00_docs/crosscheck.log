@@ -1,0 +1,16 @@
+discovery/tested/nominal same direction/q same direction 253 208 32 1
+sender ligand receptor      rho  rep_rho    rep_p    rep_q  rep_partial_rho
+     F COL4A2    ITGB5 0.629203 0.805986 0.000054 0.013616         0.859450
+     F  HSPG2     LRP1 0.632931 0.700722 0.001199 0.074356         0.583710
+     M   SDC4   ADAM12 0.543657 0.700052 0.001218 0.074356         0.604348
+     F ADAM12     SDC4 0.543657 0.700052 0.001218 0.074356         0.604348
+     F    FN1    ITGA5 0.700348 0.684211 0.001738 0.074356         0.345998
+     M COL1A1     DDR2 0.457408 0.683531 0.001763 0.074356        -0.038241
+sender receptor      rho   rep_rho    rep_q
+     F    ITGA5 0.475999  0.643414 0.125421
+     F    ITGB1 0.569300  0.574588 0.187903
+     F     CD44 0.472449  0.270088 0.690536
+     M    ITGAV 0.438295 -0.221878 0.793209
+     F    ITGB5 0.478394 -0.023985 1.000000
+     F    ITGB3 0.534918       NaN 1.000000
+     F    S1PR1 0.532608       NaN 1.000000

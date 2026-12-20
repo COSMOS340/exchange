@@ -1,0 +1,5 @@
+figure	PNG_px	DPI	PDF_raster_px	dark_ink_margin_px_LTRB	mean_abs_rgb_diff_0_255	manual_layout	checked_values
+01_Gate1	3600x2280	300	1250x792	63,35,59,30	3.3	PASS	gate1, geometry_sensitivity, 199-label null
+02_RNA_spatial	3600x2280	300	1250x792	63,35,59,30	3.79	PASS	subtype medians, cross-cohort pairs, P2 map, HD gradient
+03_Bulk_CPTAC	3600x2280	300	1250x792	63,35,52,30	3.755	PASS	OS HR and events, matched CPTAC, centre and response
+04_Clinical_audit	3600x2280	300	1250x792	63,35,58,30	3.731	PASS	clinical flow, TSS folds, CPTAC identity/tissue

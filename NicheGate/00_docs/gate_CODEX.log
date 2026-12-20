@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Volumes/dataset/NicheGate/01_scripts/01_spatial_niche_gate1.py", line 129, in <module>
+    else:run(p)
+         ^^^^^^
+  File "/Volumes/dataset/NicheGate/01_scripts/01_spatial_niche_gate1.py", line 112, in run
+    cache=out/'.cache'/tag;cache.mkdir(exist_ok=True,parents=True);snap=cache/(slide+'.npz')
+                                                                               ~~~~~^~~~~~~
+numpy.core._exceptions._UFuncNoLoopError: ufunc 'add' did not contain a loop with signature matching types (dtype('float64'), dtype('<U4')) -> None

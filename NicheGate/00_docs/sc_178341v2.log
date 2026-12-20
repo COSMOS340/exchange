@@ -1,0 +1,18 @@
+SPECIMEN_TYPE
+T    257251
+N    112864
+Name: count, dtype: int64 MMRStatus
+MMRp    139781
+MMRd    117470
+Name: count, dtype: int64
+deflated
+GSE178341 tissue  type
+N       CD8       2626
+        E        55079
+        F         2200
+        M         1304
+T       CD8      20860
+        E       113216
+        F         3031
+        M        18976
+dtype: int64

@@ -1,0 +1,10 @@
+GSE225857 tissue   type
+liver    CD8     15036
+         E       14065
+         F        6847
+         M        5101
+primary  CD8      4581
+         E        9889
+         F        3940
+         M        4345
+dtype: int64

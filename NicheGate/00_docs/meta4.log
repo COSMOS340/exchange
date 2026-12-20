@@ -1,0 +1,12 @@
+02_data/sources/pathdb.csv ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='pathdb.cancerimagingarchive.net', port=443): Read timed out. (read timeout=10)"))
+206 02_data/sources/pathdb.csv 149998845 bytes 149998845-193480453/193480454 None
+200 02_data/sources/clinical.xml 0 None 108031
+200 02_data/sources/clinical_files.xml 0 None None
+200 02_data/sources/tss.html 0 None 163421
+404 02_data/sources/orion_repo.json 0 None 117
+02_data/sources/orion_repo.json HTTPError('404 Client Error: Not Found for url: https://api.github.com/repos/labsyspharm/orion-paper/git/trees/main
+404 02_data/sources/orion_repo.json 0 None 117
+02_data/sources/orion_repo.json HTTPError('404 Client Error: Not Found for url: https://api.github.com/repos/labsyspharm/orion-paper/git/trees/main
+404 02_data/sources/orion_repo.json 0 None 117
+02_data/sources/orion_repo.json HTTPError('404 Client Error: Not Found for url: https://api.github.com/repos/labsyspharm/orion-paper/git/trees/main
+206 02_data/spatial_protein/schurch_codex/CRC_clusters_neighborhoods_markers.csv 94371840 bytes 94371840-222999272/222999273 128627433

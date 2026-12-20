@@ -1,0 +1,10 @@
+200 02_data/sources/pathdb.csv 0 None None
+02_data/sources/pathdb.csv ValueError('byte cap')
+206 02_data/sources/pathdb.csv 149843927 bytes 149843927-193480453/193480454 None
+02_data/sources/pathdb.csv ValueError('byte cap')
+206 02_data/sources/pathdb.csv 149998845 bytes 149998845-193480453/193480454 None
+02_data/sources/pathdb.csv ValueError('byte cap')
+500 02_data/sources/39788558.xml 0 None 19606
+02_data/sources/39788558.xml HTTPError('500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11717494/fullTextXML')
+200 02_data/sources/39788558.xml 0 None None
+200 02_data/sources/37349501.json 0 None None

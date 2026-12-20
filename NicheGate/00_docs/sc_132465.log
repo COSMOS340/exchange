@@ -1,0 +1,10 @@
+GSE132465 tissue  type
+N       CD8      1757
+        E        1070
+        F        1961
+        M         230
+T       CD8      4647
+        E       17469
+        F        1501
+        M        5421
+dtype: int64

@@ -1,0 +1,22 @@
+GSE205506 tissue       type
+normal_post  CD8      1973
+             E       48142
+             F        1923
+             M        1500
+post         CD8      5493
+             E       39927
+             F        1471
+             M       10864
+pre          CD8      2672
+             E       38332
+             F         803
+             M        3709
+dtype: int64
+time         response
+normal_post  non-pCR      3
+             pCR         10
+post         non-pCR      4
+             pCR         13
+pre          non-pCR      1
+             pCR          9
+dtype: int64

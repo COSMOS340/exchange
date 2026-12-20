@@ -1,0 +1,28 @@
+cohort	criterion	patients	slides	event_field	events
+MISSONI	all	90	115		
+MISSONI	reported_pair	59	82	pd	17
+MISSONI	observed_pair	59	82	pd	17
+MISSONI	primary_candidate	50	51	pd	14
+MISSONI	os_observed	59	82	death	14
+MISSONI	PFS_locked	0	0		
+BRAF	all	165	234		
+BRAF	reported_pair	141	199	pd	117
+BRAF	observed_pair	141	199	pd	117
+BRAF	primary_candidate	125	127	pd	101
+BRAF	os_observed	142	201	death	105
+BRAF	PFS_locked	0	0		
+VALENTINO	all	176	178		
+VALENTINO	reported_pair	175	177	pd	156
+VALENTINO	observed_pair	174	176	pd	156
+VALENTINO	primary_candidate	0	0	pd	0
+VALENTINO	os_observed	175	177	death	112
+VALENTINO	PFS_locked	0	0		
+TCGA	all	616	624		
+TCGA	all_OS	584	591	event	120
+TCGA	all_OS_adjustable	564	571	event	112
+TCGA	holdout	253	253		
+TCGA	holdout_OS	228	228	event	36
+TCGA	holdout_OS_adjustable	227	227	event	36
+CPTAC	PathDB_inventory	178	369		
+CPTAC	protein_ID_match	97	209		
+CPTAC	tissue_verified	0	0		

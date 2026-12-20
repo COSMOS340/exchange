@@ -1,0 +1,21 @@
+NicheGate_win_cu128.zip: 30 files, 122589 bytes, zip CRC and extracted bytes OK
+54cbfb3fb57eb5ae35ea6e4cbe485fc434300022a13eaec4d9cb6139b53c8aaa  NicheGate_win_cu128.zip
+> -m pytest -q /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/tests
+................                                                         [100%]
+16 passed in 7.63s
+Orion 41 40 patients 39724988336 known bytes 0 unknown sizes
+TCGA 624 616 patients 361840115368 known bytes 0 unknown sizes
+CPTAC 369 178 patients 0 known bytes 369 unknown sizes
+BRAF 234 165 patients 770362404096 known bytes 0 unknown sizes
+VALENTINO 178 176 patients 220423073582 known bytes 0 unknown sizes
+MISSONI 115 90 patients 448566757120 known bytes 0 unknown sizes
+Orion_cells 41 40 patients 32817298187 known bytes 0 unknown sizes
+> /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/01_download_manifest_wsi.py /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/manifests/Orion_cells.tsv work/raw/Orion_cells --limit 1
+1 objects, known size 813143745 bytes, unknown sizes 0
+> /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/01_download_manifest_wsi.py /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/manifests/Orion.tsv work/raw/Orion --limit 1
+1 objects, known size 1029045332 bytes, unknown sizes 0
+> /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/01_download_manifest_wsi.py /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/manifests/Orion_cells.tsv work/raw/Orion_cells
+41 objects, known size 32817298187 bytes, unknown sizes 0
+> /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/01_download_manifest_wsi.py /Volumes/dataset/NicheGate/.cache/解压 test 8p43ebqi/05_gpu_pipeline/manifests/Orion.tsv work/raw/Orion
+41 objects, known size 39724988336 bytes, unknown sizes 0
+No raw download: True

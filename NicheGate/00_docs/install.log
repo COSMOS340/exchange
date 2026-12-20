@@ -1,0 +1,49 @@
+Collecting openpyxl
+  Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting et_xmlfile
+  Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting pytest
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting iniconfig
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting pluggy
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting pygments
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp311-cp311-macosx_12_0_arm64.whl.metadata (3.0 kB)
+Collecting scikit-image
+  Downloading scikit_image-0.26.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (15 kB)
+Collecting lazy-loader
+  Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting tifffile
+  Downloading tifffile-2026.3.3-py3-none-any.whl.metadata (31 kB)
+Collecting imageio
+  Downloading imageio-2.38.2-py3-none-any.whl.metadata (9.7 kB)
+Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Downloading pyarrow-26.0.1-cp311-cp311-macosx_12_0_arm64.whl (37.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.3/37.3 MB 2.4 MB/s  0:00:15
+Downloading scikit_image-0.26.0-cp311-cp311-macosx_11_0_arm64.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 2.9 MB/s  0:00:04
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading tifffile-2026.3.3-py3-none-any.whl (243 kB)
+Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+Installing collected packages: tifffile, scikit-image, pytest, pygments, pyarrow, pluggy, openpyxl, lazy-loader, iniconfig, imageio, et_xmlfile
+
+Successfully installed et_xmlfile-2.0.0 imageio-2.38.2 iniconfig-2.3.1 lazy-loader-0.6 openpyxl-3.1.5 pluggy-1.7.0 pyarrow-26.0.1 pygments-2.21.0 pytest-9.2.0 scikit-image-0.26.0 tifffile-2026.3.3
+Collecting pyarrow==17.0.0
+  Downloading pyarrow-17.0.0-cp311-cp311-macosx_11_0_arm64.whl.metadata (3.3 kB)
+Downloading pyarrow-17.0.0-cp311-cp311-macosx_11_0_arm64.whl (27.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.2/27.2 MB 7.0 MB/s  0:00:04
+Installing collected packages: pyarrow
+Successfully installed pyarrow-17.0.0
